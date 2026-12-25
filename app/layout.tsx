@@ -111,7 +111,7 @@ export default function RootLayout({
 
         {/* 10+ GOATED Typography Fonts for Stories & Platform */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@700&family=Orbitron:wght@700;900&family=Permanent+Marker&family=Prata&family=Special+Elite&family=Syne:wght@700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;500&family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@700&family=Forum&family=Montserrat:wght@300;400;500&family=Orbitron:wght@700;900&family=Permanent+Marker&family=Prata&family=Special+Elite&family=Syne:wght@700;800&display=swap"
           rel="stylesheet"
         />
 

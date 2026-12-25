@@ -113,7 +113,7 @@ export default function CanonicalMunMatrixPage({ forcedMunId }: { forcedMunId?: 
     return conferences.filter((c) => !isSeededMun(c));
   }, [conferences]);
 
-  // Target conference matching from URL parameter (e.g., /events/zenith-mun-2026/mun/matrix)
+  // Target conference matching from URL parameter
   const targetConference = useMemo(() => {
     if (!targetMunParam) return null;
     const clean = targetMunParam.toLowerCase().trim();
@@ -124,8 +124,7 @@ export default function CanonicalMunMatrixPage({ forcedMunId }: { forcedMunId?: 
       return (
         id === clean ||
         slug === clean ||
-        name.includes(clean) ||
-        (clean.includes('zenith') && (id.includes('zenith') || name.includes('zenith')))
+        name.includes(clean)
       );
     }) || null;
   }, [conferences, targetMunParam]);
@@ -160,14 +159,6 @@ export default function CanonicalMunMatrixPage({ forcedMunId }: { forcedMunId?: 
       }
     }
   }, [pathname, currentConference, router]);
-
-  const isZenithMun = useMemo(() => {
-    if (!currentConference) return false;
-    const id = String(currentConference.id).toLowerCase();
-    const name = String(currentConference.name || '').toLowerCase();
-    const tagline = String(currentConference.tagline || '').toLowerCase();
-    return id.includes('zenith') || name.includes('zenith') || tagline.includes('a new zen begins');
-  }, [currentConference]);
 
   // Compute live conference status dynamically from dates
   const statusInfo = computeConferenceStatus(currentConference);
@@ -464,16 +455,6 @@ export default function CanonicalMunMatrixPage({ forcedMunId }: { forcedMunId?: 
               </Link>
             )}
 
-            {isZenithMun && (
-              <Link
-                href="/forms/zenith-secretariat-2026"
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-amber-400 hover:text-amber-300 transition p-2 rounded-xl bg-amber-500/10 border border-amber-500/20"
-              >
-                <Crown className="w-4 h-4" />
-                <span>Secretariat Application</span>
-              </Link>
-            )}
-
             <span className="text-neutral-600 hidden sm:inline">&bull;</span>
 
             <Link
@@ -613,57 +594,14 @@ export default function CanonicalMunMatrixPage({ forcedMunId }: { forcedMunId?: 
                 </div>
 
                 {/* Formatted Title & Description */}
-                {isZenithMun ? (
-                  <div className="space-y-4 pt-1">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.15)]">
-                        <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-                        <span>A NEW ZEN BEGINS.</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono tracking-wider uppercase border border-white/15 bg-white/5 text-neutral-300">
-                        <span>PRESENTED BY ZENVITRA | BY YOUTH. FOR YOUTH.</span>
-                      </span>
-                    </div>
-
-                    <div className="space-y-2">
-                      <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight uppercase">
-                        {currentConference.name}
-                      </h1>
-                      <p className="text-neutral-300 text-sm sm:text-base leading-relaxed max-w-3xl">
-                        Convenes for an uncompromised offline multilateral summit. Official summit venue and location revealing soon.
-                      </p>
-                    </div>
-
-                    {/* Feature badges */}
-                    <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
-                      <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-neutral-300 flex items-center gap-1.5">
-                        <Award className="w-3.5 h-3.5 text-cyan-400" />
-                        <span>Synchronous Debate Chambers</span>
-                      </span>
-                      <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-neutral-300 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                        <span>Crisis War Rooms</span>
-                      </span>
-                      <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-neutral-300 flex items-center gap-1.5">
-                        <Layers className="w-3.5 h-3.5 text-purple-400" />
-                        <span>Acoustic Procedural Gavels</span>
-                      </span>
-                      <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-neutral-300 flex items-center gap-1.5">
-                        <Users className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Nationwide Youth Delegates</span>
-                      </span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-1.5">
-                    <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
-                      {currentConference.name}
-                    </h1>
-                    <p className="text-neutral-400 text-sm sm:text-base font-light whitespace-pre-line">
-                      {currentConference.tagline || 'Live Public Country Matrix & Delegate Allotment Ledger'}
-                    </p>
-                  </div>
-                )}
+                <div className="space-y-1.5">
+                  <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+                    {currentConference.name}
+                  </h1>
+                  <p className="text-neutral-400 text-sm sm:text-base font-light whitespace-pre-line">
+                    {currentConference.tagline || 'Live Public Country Matrix & Delegate Allotment Ledger'}
+                  </p>
+                </div>
 
                 {/* Event Metadata (Dates, Venue, Host) */}
                 <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2 text-xs font-mono text-neutral-300">
@@ -691,7 +629,7 @@ export default function CanonicalMunMatrixPage({ forcedMunId }: { forcedMunId?: 
                     <div className="flex items-center gap-2">
                       <Ticket className="w-4 h-4 text-purple-400" />
                       <h3 className="text-sm font-bold font-mono text-purple-300 uppercase tracking-wider">
-                        {isZenithMun || Boolean((currentConference as any).isComingSoon)
+                        {Boolean((currentConference as any).isComingSoon)
                           ? 'Delegate Registration (Opening Soon)'
                           : currentConference.plans.length === 1
                           ? 'Conference Delegate Registration'
@@ -699,8 +637,8 @@ export default function CanonicalMunMatrixPage({ forcedMunId }: { forcedMunId?: 
                       </h3>
                     </div>
                     <p className="text-xs text-neutral-400">
-                      {isZenithMun || Boolean((currentConference as any).isComingSoon)
-                        ? 'Delegate registration and pass booking for Zenith MUN 2026 is opening soon. Secretariat applications are live now.'
+                      {Boolean((currentConference as any).isComingSoon)
+                        ? 'Delegate registration and pass booking is opening soon.'
                         : 'Choose your preferred delegate tier to lock committee floor credentials and admission.'}
                     </p>
                   </div>
@@ -711,7 +649,7 @@ export default function CanonicalMunMatrixPage({ forcedMunId }: { forcedMunId?: 
                       onClick={() => setIsBookingModalOpen(true)}
                       className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-bold text-xs transition shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer"
                     >
-                      {isZenithMun || Boolean((currentConference as any).isComingSoon) ? 'Registration Opening Soon' : 'Register / Get Pass'}
+                      {Boolean((currentConference as any).isComingSoon) ? 'Registration Opening Soon' : 'Register / Get Pass'}
                     </button>
                     <button
                       type="button"

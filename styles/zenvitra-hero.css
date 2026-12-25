@@ -1,0 +1,373 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+ * ZENVITRA — MONUMENTAL CELESTIAL RUINS HERO
+ * Exact 1672 × 941 Reference Coordinate System (calibrated from source artwork)
+ *
+ * Strategy: On desktop/widescreen, the overlay stage matches the rendered artwork
+ * box exactly using container-relative percentage coordinates + cqw fluid sizing
+ * (1cqw = 1% of the rendered artwork width = 16.72 reference pixels).
+ * This guarantees pixel-accurate alignment at ANY viewport width (1280, 1440,
+ * 1672, 1920, 2560) with zero coordinate drift!
+ * ══════════════════════════════════════════════════════════════════════════════ */
+
+.zhero-root {
+  --zhero-ref-w: 1672;
+  --zhero-ref-h: 941;
+
+  /* Measured pixel coordinates on 1672 × 941 source artwork (calibrated via live overlay diff) */
+  --zhero-emblem-x: 5.52%;
+  --zhero-emblem-y: 3.92%;
+  --zhero-emblem-w: 3.12%; /* compensates transparent padding inside untouched logo-new.png */
+
+  --zhero-wordmark-x: 6.46%; /* 108 / 1672 */
+  --zhero-wordmark-y: 41.32%; /* aligns cap-height top at y=400 */
+  --zhero-wordmark-w: 31.76%; /* 531 / 1672 */
+
+  --zhero-tagline-x: 12.38%; /* 207 / 1672 */
+  --zhero-tagline-y: 51.35%; /* y=484 */
+
+  --zhero-micronav-right: 3.77%; /* (1672 - 1609) / 1672 */
+  --zhero-micronav-y: clamp(68px, 7.6%, 86px); /* clears transparent fixed Navbar cleanly */
+
+  --zhero-bottom-x: 5.20%; /* 87 / 1672 */
+  --zhero-bottom-y: 89.45%; /* y=843 */
+
+  --zhero-scroll-x: 95.10%; /* 1590 / 1672 (circle left edge; line centered at 1607.5) */
+  --zhero-scroll-y: 49.63%; /* y=467 */
+
+  position: relative;
+  width: 100%;
+  background: #04060a;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Exact 1672:941 stage container — keeps artwork & typography locked 1:1 on desktop */
+.zhero-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+  container-type: inline-size;
+  overflow: hidden;
+  background: #04060a;
+}
+
+.zhero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Future Three.js / particle / lighting layer slot */
+.zhero-fx-slot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.zhero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── ELEMENT 01: TOP-LEFT OFFICIAL Z EMBLEM (hidden when overlaid by global Navbar which already shows official Z) ── */
+.zhero-emblem {
+  position: absolute;
+  left: var(--zhero-emblem-x);
+  top: var(--zhero-emblem-y);
+  width: var(--zhero-emblem-w);
+  height: auto;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.zhero-emblem img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 44 / 40;
+  object-fit: contain;
+  display: block;
+  opacity: 0.96;
+}
+
+/* ── ELEMENT 02: MAIN ZENVITRA WORDMARK ── */
+.zhero-wordmark {
+  position: absolute;
+  left: var(--zhero-wordmark-x);
+  top: var(--zhero-wordmark-y);
+  margin: 0;
+  font-family: 'Cinzel', 'Forum', var(--font-playfair), Georgia, serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: #E3E4E7;
+  /* Pixel-calibrated to 531px width @ 1672px reference */
+  font-size: 4.14cqw;
+  line-height: 1;
+  letter-spacing: 0.305em;
+  white-space: nowrap;
+  pointer-events: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── ELEMENT 03: TAGLINE (BY YOUTH. FOR YOUTH.) ── */
+.zhero-tagline {
+  position: absolute;
+  left: var(--zhero-tagline-x);
+  top: var(--zhero-tagline-y);
+  margin: 0;
+  font-family: 'Montserrat', var(--font-instrument), var(--font-inter), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: #ECEEF2;
+  font-size: 0.94cqw;
+  line-height: 1;
+  letter-spacing: 0.445em;
+  white-space: nowrap;
+  pointer-events: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── ELEMENT 04: TOP-RIGHT MICRO-NAVIGATION ── */
+.zhero-micronav {
+  position: absolute;
+  right: var(--zhero-micronav-right);
+  top: var(--zhero-micronav-y);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65cqw;
+  font-family: 'Montserrat', var(--font-instrument), var(--font-inter), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: #E2E4E8;
+  font-size: 0.67cqw;
+  line-height: 1;
+  letter-spacing: 0.285em;
+  white-space: nowrap;
+  pointer-events: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zhero-micronav a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.zhero-micronav a:hover {
+  color: #e8cfa0;
+}
+
+.zhero-micronav-sep {
+  color: rgba(215, 217, 221, 0.72);
+  letter-spacing: 0;
+}
+
+/* ── ELEMENT 05: BOTTOM-LEFT STATEMENT ── */
+.zhero-bottom-left {
+  position: absolute;
+  left: var(--zhero-bottom-x);
+  top: var(--zhero-bottom-y);
+  margin: 0;
+  font-family: 'Montserrat', var(--font-instrument), var(--font-inter), sans-serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  color: #DFE1E5;
+  font-size: 0.56cqw;
+  line-height: 2.02;
+  letter-spacing: 0.34em;
+  white-space: nowrap;
+  pointer-events: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zhero-bottom-left span {
+  display: block;
+}
+
+/* ── ELEMENT 06: RIGHT-SIDE SCROLL INDICATOR ── */
+.zhero-scroll-btn {
+  position: absolute;
+  left: var(--zhero-scroll-x);
+  top: var(--zhero-scroll-y);
+  width: 2.15cqw; /* 36 / 1672 */
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.72cqw; /* ~12px gap on 1672px */
+  cursor: pointer;
+  pointer-events: auto;
+  color: #D7D9DD;
+  transition: color 200ms ease;
+}
+
+.zhero-scroll-btn:hover {
+  color: #f3dcac;
+}
+
+.zhero-scroll-btn:focus-visible {
+  outline: 1px solid #e8cfa0;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.zhero-scroll-line {
+  width: 1px;
+  height: 10cqw; /* ~167px on 1672px */
+  background: rgba(226, 227, 229, 0.72);
+  display: block;
+}
+
+.zhero-scroll-circle {
+  width: 2.15cqw;
+  height: 2.15cqw;
+  min-width: 28px;
+  min-height: 28px;
+  display: block;
+}
+
+@keyframes zheroFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 0.65;
+  }
+}
+
+.zhero-scroll-arrow {
+  animation: zheroFloat 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zhero-scroll-arrow {
+    animation: none;
+  }
+}
+
+/* ── TABLET (768px - 1023px) ── */
+@media (max-width: 1023px) and (min-width: 640px) {
+  .zhero-emblem {
+    width: 34px;
+  }
+  .zhero-micronav {
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    gap: 8px;
+  }
+  .zhero-wordmark {
+    font-size: clamp(24px, 4.4cqw, 46px);
+    letter-spacing: 0.28em;
+  }
+  .zhero-tagline {
+    font-size: clamp(8.5px, 1.05cqw, 12px);
+    letter-spacing: 0.30em;
+  }
+  .zhero-bottom-left {
+    font-size: 8px;
+    letter-spacing: 0.26em;
+    line-height: 1.9;
+  }
+  .zhero-scroll-btn {
+    width: 30px;
+    left: auto;
+    right: 3%;
+  }
+  .zhero-scroll-line {
+    height: 76px;
+  }
+}
+
+/* ── MOBILE PORTRAIT (<640px) — Recomposed cleanly over statue-safe dark left sky ── */
+@media (max-width: 639px) {
+  .zhero-stage {
+    aspect-ratio: auto;
+    min-height: 100svh;
+    height: 100svh;
+  }
+  .zhero-bg-img {
+    /* Frame the classical bust right-center and moody sky left-center */
+    object-position: 62% 38%;
+  }
+  /* Gentle legibility veil only on mobile where bust fills frame */
+  .zhero-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(4, 6, 10, 0.56) 0%,
+      rgba(4, 6, 10, 0.22) 38%,
+      rgba(4, 6, 10, 0.36) 68%,
+      rgba(4, 6, 10, 0.78) 100%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
+  .zhero-emblem {
+    left: 20px;
+    top: 20px;
+    width: 30px;
+  }
+  .zhero-micronav {
+    right: 20px;
+    top: 72px;
+    font-size: 8.5px;
+    letter-spacing: 0.20em;
+    gap: 6px;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+  }
+  .zhero-wordmark {
+    left: 20px;
+    top: 52%;
+    font-size: clamp(23px, 6.9vw, 31px);
+    letter-spacing: 0.19em;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+  }
+  .zhero-tagline {
+    left: 21px;
+    top: calc(52% + 38px);
+    font-size: 8.5px;
+    letter-spacing: 0.24em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  }
+  .zhero-bottom-left {
+    left: 20px;
+    top: auto;
+    bottom: 26px;
+    font-size: 8px;
+    letter-spacing: 0.22em;
+    line-height: 1.9;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  }
+  .zhero-scroll-btn {
+    left: auto;
+    right: 18px;
+    top: auto;
+    bottom: 24px;
+    width: 32px;
+    gap: 8px;
+  }
+  .zhero-scroll-line {
+    height: 62px;
+  }
+  .zhero-scroll-circle {
+    width: 32px;
+    height: 32px;
+  }
+}

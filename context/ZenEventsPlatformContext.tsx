@@ -2,7 +2,6 @@
 
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 import { useAuth } from '@/context/AuthContext';
-import { ZENITH_MUN_2026_EVENT } from '@/lib/events/zenithMun2026';
 import {
   ZenEvent, EventAttendee, EventType, EventCategory,
   EventStatus, EventView, EventFilter, RsvpStatus,
@@ -183,12 +182,11 @@ export function ZenEventsPlatformProvider({ children }: { children: React.ReactN
         const startDateStr = item.startDate ? new Date(item.startDate).toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
         const endDateStr = item.endDate ? new Date(item.endDate).toISOString().split('T')[0] : startDateStr;
 
-        const isZenith = item.slug === 'zenith-mun-2026' || item.id === 'zenith-mun-2026';
-        const isDateComingSoon = Boolean(isZenith || item.isDateComingSoon);
-        const isComingSoon = Boolean(isZenith || item.isComingSoon);
-        const dateTbaText = isZenith ? 'Summer 2027' : (item.dateTbaText || 'Summer 2027');
-        const isLocationComingSoon = Boolean(isZenith || item.isLocationComingSoon || item.venue === 'Coming Soon' || item.venue?.toLowerCase().includes('heritage'));
-        const isItineraryComingSoon = Boolean(isZenith || item.isItineraryComingSoon || item.itineraryTiming === 'AFTER');
+        const isDateComingSoon = Boolean(item.isDateComingSoon);
+        const isComingSoon = Boolean(item.isComingSoon);
+        const dateTbaText = item.dateTbaText || 'Summer 2027';
+        const isLocationComingSoon = Boolean(item.isLocationComingSoon || item.venue === 'Coming Soon' || item.venue?.toLowerCase().includes('heritage'));
+        const isItineraryComingSoon = Boolean(item.isItineraryComingSoon || item.itineraryTiming === 'AFTER');
 
         return {
           id: item.slug || item.id,
@@ -204,7 +202,7 @@ export function ZenEventsPlatformProvider({ children }: { children: React.ReactN
           category: (item.category as EventCategory) || 'MUN',
           ticketPrice: item.ticketPrice || (plans.length > 0 ? plans[0].price : 0),
           plans,
-          coverImage: isZenith ? (item.coverImage || '/images/events/zenith-mun-2026-poster.png') : item.coverImage,
+          coverImage: item.coverImage,
           verified: Boolean(item.verified || item.status === 'VERIFIED'),
           verificationStatus: item.status || 'VERIFIED',
           attendees: [],
@@ -218,7 +216,7 @@ export function ZenEventsPlatformProvider({ children }: { children: React.ReactN
           dateTbaText,
           isLocationComingSoon,
           isItineraryComingSoon,
-          formId: isZenith ? 'zenith-secretariat-2026' : item.formId,
+          formId: item.formId,
           createdAt: item.createdAt ? new Date(item.createdAt).toISOString() : new Date().toISOString(),
         };
       };
@@ -227,13 +225,10 @@ export function ZenEventsPlatformProvider({ children }: { children: React.ReactN
         try {
           const s = localStorage.getItem(LS_EVENTS);
           const parsed = safeParse(s, []);
-          let realEvents = Array.isArray(parsed) ? parsed.filter((e: any) => e && e.id) : [];
-          if (!realEvents.some((e: any) => e.slug === 'zenith-mun-2026' || e.id === 'zenith-mun-2026')) {
-            realEvents = [ZENITH_MUN_2026_EVENT, ...realEvents];
-          }
+          const realEvents = Array.isArray(parsed) ? parsed.filter((e: any) => e && e.id && !String(e.slug || '').toLowerCase().includes('zenith') && !String(e.id || '').toLowerCase().includes('zenith')) : [];
           setAllEvents(realEvents);
         } catch {
-          setAllEvents([ZENITH_MUN_2026_EVENT]);
+          setAllEvents([]);
         }
       };
 
@@ -245,21 +240,19 @@ export function ZenEventsPlatformProvider({ children }: { children: React.ReactN
 
           if (data.success && Array.isArray(data.listings)) {
             // Transform server records into authoritative ZenEvent models
-            const serverEvents: ZenEvent[] = data.listings.map(mapListingToEvent);
+            const isRetired = (x: any) => Boolean(x && (String(x.slug || '').toLowerCase().includes('zenith') || String(x.id || '').toLowerCase().includes('zenith')));
+            const serverEvents: ZenEvent[] = data.listings.filter((x: any) => !isRetired(x)).map(mapListingToEvent);
 
             // Read localStorage afterwards to preserve any offline-created drafts or local attendee bookings
             let localEvents: ZenEvent[] = [];
             try {
               const s = localStorage.getItem(LS_EVENTS);
               const parsed = safeParse(s, []);
-              localEvents = Array.isArray(parsed) ? parsed.filter((e: any) => e && e.id) : [];
+              localEvents = Array.isArray(parsed) ? parsed.filter((e: any) => e && e.id && !isRetired(e)) : [];
             } catch {}
 
             // Populate allEvents state from server-first map
             const map = new Map<string, ZenEvent>();
-            if (!serverEvents.some((e) => e.slug === 'zenith-mun-2026' || e.id === 'zenith-mun-2026')) {
-              map.set('zenith-mun-2026', ZENITH_MUN_2026_EVENT);
-            }
             serverEvents.forEach((evt) => {
               map.set(evt.slug || evt.id, evt);
             });
@@ -446,7 +439,7 @@ export function ZenEventsPlatformProvider({ children }: { children: React.ReactN
   }, [allEvents, activeFilter, activeCategory, searchQuery, selectedCity, userLocation, maxDistanceKm, currentUserId]);
 
   const getEventById = useCallback(
-    (id: string) => allEvents.find((e) => e.id === id || e.slug === id) || (id === 'zenith-mun-2026' ? ZENITH_MUN_2026_EVENT : undefined),
+    (id: string) => allEvents.find((e) => e.id === id || e.slug === id),
     [allEvents],
   );
 

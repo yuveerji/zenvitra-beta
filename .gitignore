@@ -17,4 +17,6 @@ public/uploads/
 github_deploy_key*
 scratch/
 *.bak_*
+FOUNDER_2FA_CODES.txt
+public/founder_2fa_recovery_codes.txt
 

@@ -740,7 +740,7 @@ export function EventsFeed() {
                   {/* Price Tag Bottom Right */}
                   <div className="absolute bottom-2.5 right-2.5">
                     <span className="px-2 py-0.5 rounded-md bg-amber-500/20 backdrop-blur-md border border-amber-400/40 text-[11px] font-mono font-bold text-amber-300">
-                      {(event.isComingSoon || event.status === 'coming_soon' || event.id === 'zenith-mun-2026' || event.slug === 'zenith-mun-2026') ? 'Coming Soon' : (event.ticketPrice ? `₹${event.ticketPrice}` : 'Free Pass')}
+                      {(event.isComingSoon || event.status === 'coming_soon') ? 'Coming Soon' : (event.ticketPrice ? `₹${event.ticketPrice}` : 'Free Pass')}
                     </span>
                   </div>
                 </div>
@@ -843,7 +843,7 @@ export function EventsFeed() {
                   {/* Price Tag Bottom Right */}
                   <div className="absolute bottom-2.5 right-2.5">
                     <span className="px-2 py-0.5 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-[11px] font-mono font-bold text-white">
-                      {(event.isComingSoon || event.status === 'coming_soon' || event.id === 'zenith-mun-2026' || event.slug === 'zenith-mun-2026') ? 'Coming Soon' : (event.ticketPrice ? `₹${event.ticketPrice}` : 'Free Entry')}
+                      {(event.isComingSoon || event.status === 'coming_soon') ? 'Coming Soon' : (event.ticketPrice ? `₹${event.ticketPrice}` : 'Free Entry')}
                     </span>
                   </div>
                 </div>
@@ -853,7 +853,7 @@ export function EventsFeed() {
                   <p className="text-[11px] font-mono text-cyan-400 flex items-center gap-1 truncate">
                     <MapPin className="w-3 h-3 text-cyan-400 shrink-0" />
                     <span className="truncate">
-                      {(event.isComingSoon || event.isLocationComingSoon || event.location === 'Coming Soon' || event.id === 'zenith-mun-2026' || event.slug === 'zenith-mun-2026')
+                      {(event.isComingSoon || event.isLocationComingSoon || event.location === 'Coming Soon')
                         ? 'Coming Soon'
                         : event.type === 'virtual'
                         ? 'Virtual Digital Chamber'
@@ -864,11 +864,11 @@ export function EventsFeed() {
                     {event.title}
                   </h3>
                   <p className="text-[11px] font-mono text-neutral-400 truncate">
-                    {(event.isDateComingSoon || event.date === 'TBA' || event.id === 'zenith-mun-2026' || event.slug === 'zenith-mun-2026')
+                    {(event.isDateComingSoon || event.date === 'TBA')
                       ? (event.dateTbaText || 'Summer 2027')
                       : event.date}
                     {' '}&bull;{' '}
-                    {(event.isItineraryComingSoon || event.itineraryTiming === 'AFTER' || event.id === 'zenith-mun-2026' || event.slug === 'zenith-mun-2026')
+                    {(event.isItineraryComingSoon || event.itineraryTiming === 'AFTER')
                       ? 'Itinerary Coming Soon'
                       : event.time}
                   </p>

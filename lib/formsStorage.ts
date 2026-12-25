@@ -42,20 +42,14 @@ export function getPublicForms(): ZenForm[] {
         !f.slug?.includes('horizon')
     );
 
-    // Ensure Secretariat templates remain available for editing and management
+    // Ensure Secretariat template remains available for editing and management
     const hasSecretariat = cleaned.some(
       (f) => f.id === 'zen-secretariat-2026-application' || f.slug === 'zen-secretariat-2026' || f.id === 'secretariat'
-    );
-    const hasZenithSec = cleaned.some(
-      (f) => f.id === 'zenith-mun-2026-secretariat-application' || f.slug === 'zenith-secretariat-2026' || f.slug === 'zenith-mun-2026-secretariat'
     );
 
     const merged = [...cleaned];
     if (!hasSecretariat) {
       merged.unshift(ZEN_SECRETARIAT_2026_FORM_TEMPLATE);
-    }
-    if (!hasZenithSec) {
-      merged.unshift(ZENITH_SECRETARIAT_2026_FORM_TEMPLATE);
     }
 
     return merged;
@@ -103,14 +97,6 @@ export function getZenFormById(idOrSlug: string): ZenForm | null {
   ) {
     return ZEN_SECRETARIAT_2026_FORM_TEMPLATE;
   }
-  if (
-    clean === 'zenith-secretariat-2026' ||
-    clean === 'zenith-mun-2026-secretariat' ||
-    clean === 'zenith-mun-2026-secretariat-application' ||
-    clean === 'zenith-secretariat'
-  ) {
-    return ZENITH_SECRETARIAT_2026_FORM_TEMPLATE;
-  }
 
   return null;
 }
@@ -120,8 +106,6 @@ export function resetZenFormToDefault(idOrSlug: string): ZenForm | null {
   let defaultForm: ZenForm | null = null;
   if (clean === 'zen-secretariat-2026' || clean === 'zen-secretariat-2026-application' || clean === 'secretariat') {
     defaultForm = ZEN_SECRETARIAT_2026_FORM_TEMPLATE;
-  } else if (clean === 'zenith-secretariat-2026' || clean === 'zenith-mun-2026-secretariat' || clean === 'zenith-mun-2026-secretariat-application' || clean === 'zenith-secretariat') {
-    defaultForm = ZENITH_SECRETARIAT_2026_FORM_TEMPLATE;
   }
   if (defaultForm) {
     return saveZenForm(defaultForm);

@@ -103,7 +103,7 @@ export function Navbar({
     { name: 'ZEN.LEADERBOARD', href: '/leaderboard', icon: Trophy, tag: 'Rankings', desc: 'Verified Activity Leaderboards, Seasons, Merits & Recognition' },
     { name: 'ZEN.FORMS', href: '/forms', icon: FileText, tag: 'Studio', desc: 'Sovereign Form Studio, Shareable Templates & Direct Ledger Exports' },
     { name: 'ZEN.SPACE', href: '/space', icon: Globe, tag: 'Paused • Nov 25', desc: 'Paused Until Nov 25 — Something Special Coming Soon' },
-    { name: 'Country Matrix', href: '/events/zenith-mun-2026/mun/matrix', icon: Layers, tag: 'Allocations', desc: 'Interactive Portfolios, Allotment Ledgers & Country Matrices' },
+    { name: 'Country Matrix', href: '/mun/matrix', icon: Layers, tag: 'Allocations', desc: 'Interactive Portfolios, Allotment Ledgers & Country Matrices' },
     { name: 'ZEN.CALL', href: '/call', icon: Video, tag: 'Encrypted AV', desc: 'Sovereign High-Fidelity Diplomatic Audio & Video Chambers' },
     { name: 'ZEN.MEET', href: '/meet', icon: Calendar, tag: 'Meetings', desc: 'Sovereign Meeting Scheduler, Virtual Stages & Waiting Rooms' },
     { name: 'ZEN.LEGISLATE', href: '/legislate', icon: Scale, tag: 'Lok Sabha', desc: 'Parliamentary Bill Drafting, Official Dispatches & Chamber Motions' },
@@ -371,10 +371,12 @@ export function Navbar({
     return rawAvatar || '/assets/default-avatar.svg';
   }, [profile?.avatar_url, localUserSession?.avatar, userHandle]);
 
+  const isHeroTop = pathname === '/' && !scrolled && !mobileMenuOpen;
+
   return (
     <>
       {/* Invisible Top Hover Trigger Zone: Re-engages Navbar when cursor moves to very top of page */}
-      <div 
+      <div
         className="fixed top-0 left-0 right-0 h-4 z-[99] pointer-events-auto"
         onMouseEnter={() => setShowNavbar(true)}
       />
@@ -382,15 +384,27 @@ export function Navbar({
       <header
         className={`fixed left-0 top-0 z-[100] w-full transition-all duration-300 ease-out ${
           showNavbar ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
-        }`}
+        } ${isHeroTop ? 'force-dark' : ''}`}
       >
-        {/* Backdrop: Theme-aware solid Midnight / Ivory surface behind nav & drawer */}
+        {/* Backdrop: Transparent gradient bleed at top of Hero Page, solid theme surface on scroll & other routes */}
         <div
-          className={`absolute inset-0 pointer-events-none transition-colors duration-200 bg-[var(--color-nav-bg)] border-b ${
-            scrolled || pathname !== '/'
-              ? 'border-[var(--color-border-strong)]'
-              : 'border-[var(--color-nav-border)]'
+          className={`absolute inset-0 pointer-events-none transition-all duration-300 ${
+            isHeroTop
+              ? 'bg-transparent border-b border-transparent'
+              : `bg-[var(--color-nav-bg)] border-b ${
+                  scrolled || pathname !== '/'
+                    ? 'border-[var(--color-border-strong)]'
+                    : 'border-[var(--color-nav-border)]'
+                }`
           }`}
+          style={
+            isHeroTop
+              ? {
+                  background:
+                    'linear-gradient(180deg, rgba(4,6,10,0.58) 0%, rgba(4,6,10,0.18) 62%, rgba(4,6,10,0) 100%)',
+                }
+              : undefined
+          }
         />
 
         {/* Navbar Container scaled to 88% so all controls fit cleanly in frame */}
@@ -446,9 +460,12 @@ export function Navbar({
               </div>
 
               <span
-                className="uppercase text-[var(--color-text-primary)] select-none tracking-[0.13em] sm:tracking-[0.15em] text-base sm:text-lg font-bold whitespace-nowrap group-hover:text-[var(--color-accent)] transition-colors"
+                className={`uppercase select-none tracking-[0.13em] sm:tracking-[0.15em] text-base sm:text-lg font-bold whitespace-nowrap group-hover:text-[var(--color-accent)] transition-colors ${
+                  isHeroTop ? 'text-[#F1EFEA]' : 'text-[var(--color-text-primary)]'
+                }`}
                 style={{
                   fontFamily: 'Clash Display, var(--font-space), sans-serif',
+                  textShadow: isHeroTop ? '0 2px 12px rgba(0,0,0,0.75)' : undefined,
                 }}
               >
                 ZENVITRA
@@ -466,10 +483,15 @@ export function Navbar({
                   key={link.name}
                   href={link.href}
                   className={`group relative px-2.5 xl:px-3 py-1.5 transition-colors duration-200 flex items-center justify-center shrink-0 ${
-                    isActive
+                    isHeroTop
+                      ? isActive
+                        ? 'text-[#F1EFEA] font-semibold'
+                        : 'text-[#D6D8DE] hover:text-[#FFFFFF]'
+                      : isActive
                       ? 'text-[var(--color-text-primary)] font-semibold'
                       : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
                   }`}
+                  style={isHeroTop ? { textShadow: '0 1px 10px rgba(0,0,0,0.8)' } : undefined}
                 >
                   <span className="ultra-meta uppercase text-[11px] font-semibold tracking-[0.16em] transition-colors whitespace-nowrap">
                     {link.name}

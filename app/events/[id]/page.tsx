@@ -25,7 +25,6 @@ import { useZenPass } from '@/context/ZenPassContext';
 import { ZenPassBookingModal } from '@/components/events/ZenPassBookingModal';
 import { RecruitmentOpenBanner } from '@/components/events/RecruitmentOpenBanner';
 import { EventTeamShowcase } from '@/components/events/EventTeamShowcase';
-import { ZenithMun2026Portal } from '@/components/events/ZenithMun2026Portal';
 import { EventRecruitmentShowcase } from '@/components/events/EventRecruitmentShowcase';
 import { EventSupportDesk } from '@/components/events/EventSupportDesk';
 
@@ -41,21 +40,6 @@ export default function DynamicEventPublicPage() {
   const [copiedLink, setCopiedLink] = useState(false);
   const [config, setConfig] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<'overview' | 'team' | 'recruit' | 'support'>('overview');
-
-  // If this is Zenith MUN, route appropriately
-  useEffect(() => {
-    if (
-      idOrSlug === 'zenith-mun-2026' ||
-      idOrSlug === 'zenith-mun' ||
-      idOrSlug === 'zenith'
-    ) {
-      router.replace('/events/zenith-mun-2026');
-    }
-  }, [idOrSlug, router]);
-
-  if (idOrSlug === 'zenith-mun-2026' || idOrSlug === 'zenith-mun' || idOrSlug === 'zenith') {
-    return <ZenithMun2026Portal />;
-  }
 
   // Find the event by ID or slug
   const event = events.find((e) => e.id === idOrSlug || e.slug === idOrSlug) || getEventById(idOrSlug);

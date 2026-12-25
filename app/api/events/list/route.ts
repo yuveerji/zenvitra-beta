@@ -11,9 +11,16 @@ export async function GET(req: NextRequest) {
       where.status = status;
     }
 
-    const listings = await db.conferenceListing.findMany({
+    const allListings = await db.conferenceListing.findMany({
       where,
       orderBy: { createdAt: 'desc' }
+    });
+
+    // Exclude retired Zenith MUN listings from public API responses (DB records remain 100% preserved)
+    const listings = allListings.filter((item) => {
+      const s = String(item.slug || '').toLowerCase();
+      const t = String(item.title || '').toLowerCase();
+      return !s.includes('zenith') && !t.includes('zenith');
     });
 
     return NextResponse.json({ success: true, listings });

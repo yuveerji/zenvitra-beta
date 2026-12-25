@@ -8,7 +8,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Calendar,
-  CheckCircle2,
   MapPin,
 } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
@@ -17,10 +16,9 @@ import LiveTelemetryBanner from '@/components/home/LiveTelemetryBanner';
 import { InteractiveWordHover, InteractiveWordGroup } from '@/components/home/InteractiveWordHover';
 import { CreateEventModal } from '@/components/events/CreateEventModal';
 import { ListConferenceModal } from '@/components/events/ListConferenceModal';
-import { ZenithApplicationStatusModal } from '@/components/events/ZenithApplicationStatusModal';
 import { FounderNoteRenderer } from '@/components/pulse/FounderNoteRenderer';
 import { DiplomaticGlobe } from '@/components/visuals/DiplomaticGlobe';
-import { UltraMonolithWebGL } from '@/components/visuals/UltraMonolithWebGL';
+import { ZenvitraHero } from '@/components/hero/ZenvitraHero';
 import { EcosystemShowcase } from '@/components/home/ultra/EcosystemShowcase';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
@@ -40,7 +38,6 @@ export default function HomeClient({ session }: HomeClientProps) {
   const { escrowMandateActive } = useProtocolControls();
   const [isListConferenceOpen, setIsListConferenceOpen] = useState(false);
   const [isEventSetupOpen, setIsEventSetupOpen] = useState(false);
-  const [showStatusModal, setShowStatusModal] = useState(false);
 
   useEffect(() => {
     const checkSession = () => {
@@ -171,165 +168,72 @@ export default function HomeClient({ session }: HomeClientProps) {
 
       <main>
         {/* ══════════════════════════════════════════════════════════════
-            01. OPENING HERO — REAL-TIME WEBGL ARCHITECTURAL SCULPTURE
-            Midnight #080D19 × Brushed Silver × Cobalt #4169E1 Rim Light
+            01. OPENING HERO — MONUMENTAL CELESTIAL RUINS (Clean Artwork + Pixel-Accurate Typography)
             ══════════════════════════════════════════════════════════════ */}
-        <section className="relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-[var(--color-bg)]">
-          {/* Background + Middle Ground: Bespoke GLSL Raymarched Z-Monolith Sculpture */}
-          <div className="absolute inset-0 z-0">
-            <UltraMonolithWebGL />
-          </div>
+        <ZenvitraHero scrollTargetId="manifesto-intro" />
 
-          {/* Controlled left-side readability scrim (theme-adaptive) */}
-          <div
-            className="absolute inset-0 z-[1] pointer-events-none"
-            style={{
-              background: isLight
-                ? 'linear-gradient(90deg, rgba(244,242,237,0.92) 0%, rgba(244,242,237,0.68) 46%, rgba(244,242,237,0.10) 100%)'
-                : 'linear-gradient(90deg, rgba(8,13,25,0.88) 0%, rgba(8,13,25,0.58) 48%, rgba(8,13,25,0.14) 100%)',
-            }}
-          />
-          <div
-            className="absolute inset-x-0 bottom-0 h-40 z-[1] pointer-events-none"
-            style={{
-              background: isLight
-                ? 'linear-gradient(180deg, rgba(244,242,237,0) 0%, #F4F2ED 100%)'
-                : 'linear-gradient(180deg, rgba(8,13,25,0) 0%, #080D19 100%)',
-            }}
-          />
-
-          {/* Top Institutional Datum */}
-          <div className="relative z-10 pt-24 sm:pt-28 px-6 sm:px-10 lg:px-16">
-            <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--color-border)] ultra-meta text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[var(--color-text-secondary)]">
-              <span className="flex items-center gap-2.5">
-                <span className="w-1.5 h-1.5 bg-[var(--color-accent)]" />
-                <span>By Youth. For Youth.</span>
-              </span>
-              <span className="hidden sm:inline text-[var(--color-text-muted)]">
-                Dialogue &bull; Leadership &bull; Experiences &bull; Journal
-              </span>
-              <span className="text-[var(--color-text-muted)]">Udaipur, IN &bull; 24.58°N</span>
-            </div>
-          </div>
-
-          {/* Foreground: Monumental Layered Typography */}
-          <div className="relative z-10 px-6 sm:px-10 lg:px-16 py-12 sm:py-16">
-            <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-              <div className="lg:col-span-9 space-y-7 sm:space-y-9">
-                <h1 className="text-[var(--color-text-primary)]">
-                  <motion.span
-                    initial={{ opacity: 0, y: 36 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.85, delay: 0.08, ease: EASE }}
-                    className="block ultra-display font-bold text-[clamp(2.25rem,5.5vw,5.25rem)] sm:whitespace-nowrap"
-                  >
-                    A new generation.
-                  </motion.span>
-                  <motion.span
-                    initial={{ opacity: 0, y: 36 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.85, delay: 0.18, ease: EASE }}
-                    className="block ultra-display font-bold text-[clamp(2.25rem,5.5vw,5.25rem)] text-[var(--color-text-secondary)] sm:whitespace-nowrap mt-1"
-                  >
-                    A new perspective.
-                  </motion.span>
-                  <motion.span
-                    initial={{ opacity: 0, y: 32 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.85, delay: 0.28, ease: EASE }}
-                    className="block ultra-editorial italic font-normal text-[clamp(2.5rem,5.8vw,5.5rem)] leading-[1.06] text-[var(--color-text-primary)] mt-1.5"
-                  >
-                    A new <span className="text-[var(--color-accent)]">Zen.</span>
-                  </motion.span>
-                </h1>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
-                  className="max-w-xl"
-                >
-                  <InteractiveWordGroup>
-                    <p className="ultra-ui text-[15px] sm:text-lg text-[var(--color-text-secondary)] leading-relaxed">
-                      A platform where{' '}
-                      <InteractiveWordHover termKey="youth" side="bottom" align="left">
-                        <span className="text-[var(--color-text-primary)] underline decoration-[var(--color-accent)] underline-offset-4 cursor-pointer">
-                          young minds
-                        </span>
-                      </InteractiveWordHover>{' '}
-                      meet ideas, challenge perspectives and turn conversations into{' '}
-                      <InteractiveWordHover termKey="escrow" side="bottom" align="left">
-                        <span className="text-[var(--color-text-primary)] underline decoration-[var(--color-border-strong)] underline-offset-4 cursor-pointer">
-                          meaningful action
-                        </span>
-                      </InteractiveWordHover>
-                      .
-                    </p>
-                  </InteractiveWordGroup>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.75, delay: 0.52, ease: EASE }}
-                  className="flex flex-wrap items-center gap-4 pt-2"
-                >
-                  <Link
-                    href={platformTargetHref}
-                    className="px-8 py-4 bg-[var(--color-text-primary)] text-[var(--color-bg)] hover:bg-[var(--color-accent)] hover:text-[#F4F2ED] transition-colors ultra-meta text-xs font-bold uppercase tracking-[0.2em] inline-flex items-center gap-3"
-                  >
-                    <span>Explore Zenvitra</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-
-                  <Link
-                    href="/vision"
-                    className="px-7 py-4 border border-[var(--color-border-strong)] text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors ultra-meta text-xs font-bold uppercase tracking-[0.2em] inline-flex items-center gap-2.5"
-                  >
-                    <span>Discover Our Vision</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </motion.div>
+        {/* Architectural Portal Action & Telemetry Bar (preserves every existing CTA & modal trigger) */}
+        <section
+          id="manifesto-intro"
+          className="relative z-10 w-full bg-[var(--color-bg)] border-y border-[var(--color-border)] px-6 sm:px-10 lg:px-16 py-6 sm:py-8"
+        >
+          <div className="max-w-[1440px] mx-auto space-y-6">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="max-w-2xl">
+                <InteractiveWordGroup>
+                  <p className="ultra-ui text-[15px] sm:text-base text-[var(--color-text-secondary)] leading-relaxed">
+                    A platform where{' '}
+                    <InteractiveWordHover termKey="youth" side="bottom" align="left">
+                      <span className="text-[var(--color-text-primary)] underline decoration-[var(--color-accent)] underline-offset-4 cursor-pointer">
+                        young minds
+                      </span>
+                    </InteractiveWordHover>{' '}
+                    meet ideas, challenge perspectives and turn conversations into{' '}
+                    <InteractiveWordHover termKey="escrow" side="bottom" align="left">
+                      <span className="text-[var(--color-text-primary)] underline decoration-[var(--color-border-strong)] underline-offset-4 cursor-pointer">
+                        meaningful action
+                      </span>
+                    </InteractiveWordHover>
+                    .
+                  </p>
+                </InteractiveWordGroup>
               </div>
 
-              {/* Right Column Utility Index — solid theme-aware plate prevents washout over 3D slab */}
-              <div
-                style={{
-                  backgroundColor: isLight ? 'rgba(255,255,255,0.96)' : 'rgba(8,13,25,0.94)',
-                }}
-                className="lg:col-span-3 flex flex-row lg:flex-col flex-wrap gap-x-6 gap-y-3 lg:items-end ultra-meta text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-primary)] px-4 py-3 lg:px-5 lg:py-4 border border-[var(--color-border-strong)] backdrop-blur-md w-fit lg:ml-auto"
-              >
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href={platformTargetHref}
+                  className="px-6 py-3 bg-[var(--color-text-primary)] text-[var(--color-bg)] hover:bg-[var(--color-accent)] hover:text-[#F4F2ED] transition-colors ultra-meta text-[11px] font-bold uppercase tracking-[0.2em] inline-flex items-center gap-2.5"
+                >
+                  <span>Explore Zenvitra</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/vision"
+                  className="px-5 py-3 border border-[var(--color-border-strong)] text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors ultra-meta text-[11px] font-bold uppercase tracking-[0.2em] inline-flex items-center gap-2"
+                >
+                  <span>Discover Our Vision</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
                 <button
                   type="button"
                   onClick={() => setIsEventSetupOpen(true)}
-                  className="ultra-link text-[var(--color-text-primary)] hover:text-[var(--color-accent)] cursor-pointer"
+                  className="px-4 py-3 border border-[var(--color-border)] text-[var(--color-text-primary)] hover:border-[var(--color-accent)] ultra-meta text-[11px] uppercase tracking-[0.16em] inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Calendar className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                   <span>Event Setup</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setShowStatusModal(true)}
-                  className="ultra-link text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
+                <Link
+                  href="/join-core-team"
+                  className="ultra-link ultra-meta text-[11px] uppercase tracking-[0.16em] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] ml-1"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-text-muted)]" />
-                  <span>Application Status</span>
-                </button>
-                <Link href="/join-core-team" className="ultra-link text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
                   <span>Join Core Team</span>
                 </Link>
               </div>
             </div>
-          </div>
 
-          {/* Bottom Architectural Telemetry Strip */}
-          <div
-            style={{
-              backgroundColor: isLight ? 'rgba(244,242,237,0.92)' : 'rgba(8,13,25,0.92)',
-            }}
-            className="relative z-10 border-t border-[var(--color-border)] backdrop-blur-sm px-6 sm:px-10 lg:px-16 py-3.5"
-          >
-            <LiveTelemetryBanner />
+            <div className="pt-4 border-t border-[var(--color-border)]">
+              <LiveTelemetryBanner />
+            </div>
           </div>
         </section>
 
@@ -779,11 +683,6 @@ export default function HomeClient({ session }: HomeClientProps) {
       <ListConferenceModal
         isOpen={isListConferenceOpen}
         onClose={() => setIsListConferenceOpen(false)}
-      />
-
-      <ZenithApplicationStatusModal
-        isOpen={showStatusModal}
-        onClose={() => setShowStatusModal(false)}
       />
     </div>
   );

@@ -69,18 +69,18 @@ export default function DirectEventShowcasePage() {
     setHasMounted(true);
   }, []);
 
-  // 1. Check if slug matches a MUN Conference
+  // 1. Check if slug matches a MUN Conference (skip retired Zenith MUN slugs)
   const matchedConference: MunConference | undefined = useMemo(() => {
-    if (!eventSlug) return undefined;
+    if (!eventSlug || eventSlug.includes('zenith')) return undefined;
     return (
       conferences.find((c) => c.slug?.toLowerCase() === eventSlug || c.id.toLowerCase() === eventSlug) ||
       conferences.find((c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') === eventSlug)
     );
   }, [eventSlug, conferences]);
 
-  // 2. Check if slug matches a standard ZenEvent
+  // 2. Check if slug matches a standard ZenEvent (skip retired Zenith MUN slugs)
   const matchedEvent: ZenEvent | undefined = useMemo(() => {
-    if (!eventSlug) return undefined;
+    if (!eventSlug || eventSlug.includes('zenith')) return undefined;
     return (
       events.find((e) => e.slug?.toLowerCase() === eventSlug || e.id.toLowerCase() === eventSlug) ||
       events.find((e) => e.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') === eventSlug) ||
