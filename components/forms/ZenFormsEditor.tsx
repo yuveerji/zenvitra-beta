@@ -108,7 +108,6 @@ import {
   APPS_SCRIPT_TEMPLATE,
   getFontCssFamily
 } from '@/lib/formsThemes';
-import { ZEN_DIPLOMACY_2026_FORM_TEMPLATE } from '@/lib/forms/ZenDiplomacyFormTemplate';
 import {
   exportTemplateAsJson,
   downloadTemplateJsonFile,
@@ -551,7 +550,7 @@ export default function ZenFormsEditor({ formId }: ZenFormsEditorProps) {
           badgeColor: 'border-sky-500/30 text-sky-300 bg-sky-500/10',
           iconName: 'Cpu',
           focus: 'Technology systems, digital infrastructure & platform bots',
-          responsibilities: ['ZEN.DIPLOMACY web portal maintenance', 'Real-time registration & sovereign matrix sync', 'Digital attendance & QR security verification'],
+          responsibilities: ['ZENVITRA web portal maintenance', 'Real-time registration & sovereign matrix sync', 'Digital attendance & QR security verification'],
           skills: ['Next.js/React', 'UI/UX', 'Troubleshooting', 'APIs'],
           practicalTask: 'Simulated assessment: Describe your protocol for diagnosing and resolving a sudden socket / audio lag disconnect affecting 15 delegates in an active council chamber.'
         },
@@ -698,12 +697,7 @@ export default function ZenFormsEditor({ formId }: ZenFormsEditorProps) {
   const handleImportTemplate = (templateName: string) => {
     if (!form) return;
     let importedQuestions: ZenFormField[] = [];
-    if (templateName === 'zen_diplomacy_15_section') {
-      importedQuestions = ZEN_DIPLOMACY_2026_FORM_TEMPLATE.fields.map((f, i) => ({
-        ...f,
-        id: `q_${Date.now()}_${i}_${Math.random().toString(36).substring(2, 6)}`
-      }));
-    } else if (templateName === 'mun_delegate') {
+    if (templateName === 'mun_delegate') {
       importedQuestions = [
         { id: `q_${Date.now()}_1`, label: 'Delegate Full Legal Name', type: 'short_answer', required: true },
         { id: `q_${Date.now()}_2`, label: 'Institutional Email Address', type: 'short_answer', required: true },
@@ -3794,20 +3788,6 @@ export default function ZenFormsEditor({ formId }: ZenFormsEditorProps) {
             </p>
 
             <div className="space-y-3">
-              <button
-                onClick={() => handleImportTemplate('zen_diplomacy_15_section')}
-                className="w-full p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-transparent border-2 border-amber-500/50 text-left hover:border-amber-400 transition space-y-1 group cursor-pointer shadow-lg"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-sm text-amber-300 flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-amber-400 group-hover:rotate-12 transition" />
-                    <span>ZEN.DIPLOMACY 2026 (15 Sections with Top Step Headings Ribbon)</span>
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-amber-400 text-black text-[9px] font-mono font-black uppercase">RECOMMENDED</span>
-                </div>
-                <span className="text-xs text-neutral-300 block">Complete national assembly registration: personal credentials, sector track, primary/secondary committees, top 3 portfolios, accolades, statement of purpose, stay, and code of conduct.</span>
-              </button>
-
               <button
                 onClick={() => handleImportTemplate('mun_delegate')}
                 className="w-full p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-left hover:bg-amber-500/20 transition space-y-1"

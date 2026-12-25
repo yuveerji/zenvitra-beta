@@ -37,7 +37,6 @@ import {
   CheckCircle2,
   Share2,
   Cpu,
-  Orbit,
   Network,
   LayoutGrid,
   GitBranch,
@@ -583,16 +582,6 @@ export function EcosystemMindMapModal({ isOpen, onClose }: EcosystemMindMapModal
               </div>
 
               <div className="flex items-center gap-2">
-                <Link
-                  href="/apps"
-                  onClick={onClose}
-                  className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-purple-500/20 via-cyan-500/15 to-purple-500/20 hover:from-purple-500/30 hover:to-cyan-500/25 border border-purple-500/40 text-purple-200 font-mono text-xs font-bold transition shadow-[0_0_20px_rgba(168,85,247,0.2)]"
-                  title="Open Interactive Circular Mind Map"
-                >
-                  <Orbit className="w-3.5 h-3.5 text-purple-300 animate-spin" style={{ animationDuration: '8s' }} />
-                  <span>Interactive Circular Map (ZEN.APPS) ↗</span>
-                </Link>
-
                 <button
                   type="button"
                   onClick={onClose}

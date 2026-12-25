@@ -21,7 +21,6 @@ import {
   Target,
   Compass,
   Cpu,
-  Orbit,
   Lock,
   ChevronDown,
   Gavel,
@@ -276,11 +275,11 @@ export default function MissionPage() {
 
             <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
               <Link
-                href="/apps"
+                href="/events"
                 className="px-6 py-3.5 rounded-2xl bg-white text-black font-display font-bold text-xs uppercase tracking-wider flex items-center gap-2 hover:bg-neutral-200 transition-all hover:scale-105 shadow-xl"
               >
-                <Orbit className="w-4 h-4 text-black" />
-                <span>Explore Ecosystem (ZEN.APPS)</span>
+                <Compass className="w-4 h-4 text-black" />
+                <span>Explore Summits &amp; Events</span>
               </Link>
               <Link
                 href="/register"
@@ -769,13 +768,6 @@ export default function MissionPage() {
             </p>
 
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/apps"
-                className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-purple-500 to-amber-400 hover:opacity-95 text-black font-display font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-[0_0_30px_rgba(6,182,212,0.4)] transition hover:scale-105"
-              >
-                <Orbit className="w-4 h-4 text-black" />
-                <span>Explore ZEN.APPS Ecosystem</span>
-              </Link>
               <Link
                 href="/events"
                 className="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition"

@@ -73,6 +73,7 @@ import {
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import { ThemeSelector } from '@/components/theme/ThemeSelector';
 import { broadcastActivitySync } from '@/lib/reactiveActivityHub';
 import { 
   verifyAdminKey, 
@@ -900,6 +901,7 @@ export function ZenAdminControlRoom() {
           </div>
 
           <div className="flex items-center gap-3 flex-wrap">
+            <ThemeSelector variant="compact" align="right" />
             {/* Role Indicator & Dropdown */}
             <div className="flex items-center gap-1.5 p-1.5 rounded-xl bg-black/60 border border-white/10">
               <span className="text-[10px] text-neutral-400 px-1">Role:</span>

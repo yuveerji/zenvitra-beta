@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
+import { DROPDOWN_VARIANTS } from '@/lib/motion';
 import { 
   ChevronDown, 
   Sparkles, 
@@ -30,7 +31,6 @@ import {
   Lock,
   ArrowRight,
   Cpu,
-  Orbit,
 } from 'lucide-react';
 
 interface EcosystemHoverMenuProps {
@@ -243,76 +243,60 @@ export function EcosystemHoverMenu({ onOpenSocialModal, onOpenFullModal }: Ecosy
             setIsOpen(!isOpen);
           }
         }}
-        className={`group relative px-2.5 xl:px-3 py-1.5 rounded-xl transition-all duration-200 flex items-center gap-1 shrink-0 cursor-pointer ${
+        className={`group relative px-2.5 xl:px-3 py-1.5 transition-colors duration-200 flex items-center gap-1 shrink-0 cursor-pointer ${
           isCurrentActive || isOpen
-            ? 'bg-white/[0.08] text-white font-medium'
-            : 'text-neutral-400 hover:text-white hover:bg-white/[0.04]'
+            ? 'text-[var(--color-text-primary)] font-semibold'
+            : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
         }`}
       >
-        <span className="font-display uppercase text-[11px] xl:text-xs font-bold tracking-[0.14em] transition-colors whitespace-nowrap">
+        <span className="ultra-meta uppercase text-[11px] font-semibold tracking-[0.16em] transition-colors whitespace-nowrap">
           Ecosystem
         </span>
         <ChevronDown
           className={`w-3 h-3 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-white' : 'text-neutral-400 group-hover:text-white'
+            isOpen ? 'rotate-180 text-[var(--color-accent)]' : 'text-[var(--color-text-muted)] group-hover:text-[var(--color-text-primary)]'
           }`}
         />
 
-        {/* Active Underline Glow */}
+        {/* Hairline Active Indicator */}
         <div
-          className={`absolute -bottom-1 left-2.5 right-2.5 h-[2px] rounded-full transition-all duration-300 origin-center ${
-            isCurrentActive
-              ? 'opacity-100 scale-x-100 bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]'
-              : 'opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100 bg-white/70 shadow-[0_0_8px_rgba(255,255,255,0.5)]'
+          className={`absolute -bottom-1 left-2.5 right-2.5 h-[2px] transition-all duration-300 origin-center ${
+            isCurrentActive || isOpen
+              ? 'opacity-100 scale-x-100 bg-[var(--color-accent)]'
+              : 'opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100 bg-[var(--color-text-primary)]'
           }`}
         />
       </button>
 
-      {/* Flabbergasting Social & Ecosystem Command Deck */}
+      {/* Architectural Ecosystem & Social Command Deck */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.97 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:-right-12 md:-right-20 lg:-right-24 top-full mt-3 w-[720px] max-w-[calc(100vw-1.5rem)] rounded-3xl border border-white/10 bg-[#0a0a0a] shadow-[0_35px_120px_rgba(0,0,0,1),0_0_50px_rgba(6,182,212,0.08)] p-5 z-[150] text-left overflow-hidden"
+            variants={DROPDOWN_VARIANTS}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="origin-top absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:-right-12 md:-right-20 lg:-right-24 top-full mt-3 w-[720px] max-w-[calc(100vw-1.5rem)] border border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] shadow-[var(--shadow-elevated)] p-5 z-[150] text-left overflow-hidden"
           >
-            {/* Ambient Background Radial Glows */}
-            <div className="absolute -top-24 -left-24 w-72 h-72 bg-gradient-to-br from-cyan-500/15 via-blue-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-gradient-to-br from-pink-500/15 via-purple-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-
             {/* Deck Header */}
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-white/10">
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-[var(--color-border)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 via-purple-500 to-amber-500 p-[1.5px] flex items-center justify-center shrink-0">
-                  <div className="w-full h-full bg-[#07090e] rounded-[10px] flex items-center justify-center">
-                    <Cpu className="w-4 h-4 text-cyan-300 animate-pulse" />
-                  </div>
+                <div className="w-8 h-8 bg-[var(--color-accent-soft)] border border-[var(--color-border)] flex items-center justify-center shrink-0">
+                  <Cpu className="w-4 h-4 text-[var(--color-accent)]" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xs uppercase tracking-widest text-white flex items-center gap-1.5">
-                    NEXUS CORE &bull; ECOSYSTEM DECK
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                  <h3 className="ultra-meta font-bold text-xs uppercase tracking-[0.18em] text-[var(--color-text-primary)] flex items-center gap-2">
+                    <span>Ecosystem Directory</span>
+                    <span className="w-1.5 h-1.5 bg-[var(--color-accent)]" />
                   </h3>
-                  <p className="text-[10px] font-mono text-neutral-400">
-                    Sovereign Workspaces, Civic Engines &amp; Verified Social Feeds
+                  <p className="text-[10px] ultra-meta text-[var(--color-text-muted)]">
+                    Workspaces, Civic Tools &amp; Verified Social Channels
                   </p>
                 </div>
               </div>
 
               {/* Actions: Expand to Full Modal & Live Search */}
               <div className="flex items-center gap-2">
-                <Link
-                  href="/apps"
-                  onClick={() => setIsOpen(false)}
-                  className="px-2.5 py-1 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/35 text-purple-200 font-mono text-[10px] font-bold flex items-center gap-1 transition cursor-pointer shrink-0 shadow-[0_0_15px_rgba(168,85,247,0.2)]"
-                  title="Open Interactive Circular Mind Map"
-                >
-                  <Orbit className="w-3 h-3 text-purple-300 animate-spin" style={{ animationDuration: '8s' }} />
-                  <span>Mind Map (ZEN.APPS) ↗</span>
-                </Link>
-
                 {onOpenFullModal && (
                   <button
                     type="button"
@@ -320,22 +304,22 @@ export function EcosystemHoverMenu({ onOpenSocialModal, onOpenFullModal }: Ecosy
                       setIsOpen(false);
                       onOpenFullModal();
                     }}
-                    className="px-2.5 py-1 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 font-mono text-[10px] font-bold flex items-center gap-1 transition cursor-pointer shrink-0"
-                    title="Expand to Full Sovereign Command Modal"
+                    className="px-2.5 py-1.5 bg-[var(--color-accent-soft)] hover:bg-[var(--color-accent)] border border-[var(--color-border)] text-[var(--color-accent)] hover:text-[#F4F2ED] ultra-meta text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                    title="Expand to Full Command Modal"
                   >
-                    <Sparkles className="w-3 h-3 text-cyan-400" />
+                    <Sparkles className="w-3 h-3" />
                     <span>Expand Deck ↗</span>
                   </button>
                 )}
 
-                <div className="flex items-center gap-1.5 bg-black/60 border border-white/10 rounded-xl px-2.5 py-1 text-xs">
-                  <Search className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
+                <div className="flex items-center gap-1.5 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] px-2.5 py-1 text-xs">
+                  <Search className="w-3.5 h-3.5 text-[var(--color-text-muted)] shrink-0" />
                   <input
                     type="text"
                     value={searchFilter}
                     onChange={(e) => setSearchFilter(e.target.value)}
                     placeholder="Filter nodes..."
-                    className="bg-transparent text-[11px] font-mono text-white placeholder:text-neutral-500 focus:outline-none w-24 sm:w-28"
+                    className="bg-transparent text-[11px] ultra-meta text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none w-24 sm:w-28"
                   />
                 </div>
               </div>

@@ -14,18 +14,17 @@ export const GlassCard: React.FC<GlassCardProps> = ({
   ...props
 }) => {
   const intensities = {
-    subtle: 'bg-[#06070a]/60 backdrop-blur-md border border-white/5',
-    standard: 'bg-[#06070a]/85 backdrop-blur-xl border border-white/10',
-    high: 'bg-[#06070a]/95 backdrop-blur-2xl border border-white/20',
+    subtle: 'bg-[var(--color-bg-secondary)] border border-[var(--color-border)]',
+    standard: 'bg-[var(--color-surface)] border border-[var(--color-border)]',
+    high: 'bg-[var(--color-surface-elevated)] border border-[var(--color-border-strong)] shadow-[var(--shadow-elevated)]',
   };
 
   return (
     <div
       className={cn(
-        'rounded-3xl p-6 transition-all',
+        'p-6 transition-colors',
         intensities[intensity],
-        // Glow / active state only applies crisp border highlight
-        glow && 'hover:border-white/30',
+        glow && 'hover:border-[var(--color-accent)]',
         className
       )}
       {...props}

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Playfair_Display, JetBrains_Mono, Inter, Outfit, Space_Grotesk, Plus_Jakarta_Sans } from 'next/font/google';
+import { Playfair_Display, JetBrains_Mono, Inter, Outfit, Space_Grotesk, Plus_Jakarta_Sans, Instrument_Sans, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
@@ -39,10 +39,24 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const instrumentSans = Instrument_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-instrument',
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-ibm-mono',
+  display: 'swap',
+});
+
 import { AppProviders } from '@/components/providers/AppProviders';
 
 export const viewport: Viewport = {
-  themeColor: '#030405',
+  themeColor: '#080D19',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -75,7 +89,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${plusJakartaSans.variable} ${outfit.variable} ${spaceGrotesk.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${plusJakartaSans.variable} ${outfit.variable} ${spaceGrotesk.variable} ${playfair.variable} ${jetbrainsMono.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
     >
       <head>
         {/* Mobile & PWA Meta */}
@@ -101,6 +115,13 @@ export default function RootLayout({
           rel="stylesheet"
         />
 
+        {/* Zero-Flash Persistent Theme Initialization (Light / Dark / System) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var p=localStorage.getItem('zenvitra-theme');var r=(p==='light'||p==='dark')?p:(p==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):'dark');var d=document.documentElement;d.classList.remove('light','dark');d.classList.add(r);d.setAttribute('data-theme',r);d.style.colorScheme=r;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',r==='light'?'#F4F2ED':'#080D19');}}catch(e){document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme','dark');}})();`,
+          }}
+        />
+
         {/* Preload Hero Monolith Image for Instant LCP */}
         <link
           rel="preload"
@@ -109,7 +130,7 @@ export default function RootLayout({
           type="image/png"
         />
       </head>
-      <body suppressHydrationWarning className="bg-[#030405] text-white antialiased grain-overlay">
+      <body suppressHydrationWarning className="bg-[var(--color-bg)] text-[var(--color-text-primary)] antialiased grain-overlay">
         <AppProviders>
           {children}
         </AppProviders>

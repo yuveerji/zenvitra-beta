@@ -73,7 +73,7 @@ export default function LeaderboardPage() {
 
   const categories = [
     { id: 'global' as LeaderboardCategory, label: 'Global', icon: Globe },
-    { id: 'diplomacy' as LeaderboardCategory, label: 'ZEN.DIPLOMACY', icon: Trophy },
+    { id: 'diplomacy' as LeaderboardCategory, label: 'MUN & Debate', icon: Trophy },
     { id: 'press' as LeaderboardCategory, label: 'ZEN.PRESS', icon: FileText },
     { id: 'speaking' as LeaderboardCategory, label: 'Speakers', icon: Mic },
     { id: 'community' as LeaderboardCategory, label: 'Community', icon: HeartHandshake },

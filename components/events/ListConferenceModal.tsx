@@ -2,6 +2,8 @@
 
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { BACKDROP_VARIANTS, MODAL_PANEL_VARIANTS } from '@/lib/motion';
+import { useModalAccessibility } from '@/components/motion/MotionPrimitives';
 import Link from 'next/link';
 import { 
   X, 
@@ -446,17 +448,32 @@ export function ListConferenceModal({
     }
   };
 
-  if (!isOpen) return null;
+  useModalAccessibility(isOpen, onClose);
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-black/90 backdrop-blur-2xl p-3 sm:p-6 flex flex-col justify-start sm:justify-center items-center font-sans">
+      {isOpen && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 20 }}
-          className="relative w-full max-w-3xl my-auto max-h-[92vh] overflow-y-auto rounded-3xl border border-cyan-500/30 bg-gradient-to-b from-[#0e1322] via-[#080b14] to-[#04060a] p-6 sm:p-8 shadow-[0_0_90px_rgba(6,182,212,0.18)] space-y-6 pb-24 sm:pb-8"
+          key="list-conf-backdrop"
+          variants={BACKDROP_VARIANTS}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label="List Conference or Event"
+          className="fixed inset-0 z-50 overflow-y-auto bg-black/90 backdrop-blur-2xl p-3 sm:p-6 flex flex-col justify-start sm:justify-center items-center font-sans"
         >
+          <motion.div
+            key="list-conf-panel"
+            variants={MODAL_PANEL_VARIANTS}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-3xl my-auto max-h-[92vh] overflow-y-auto rounded-3xl border border-cyan-500/30 bg-gradient-to-b from-[#0e1322] via-[#080b14] to-[#04060a] p-6 sm:p-8 shadow-[0_0_90px_rgba(6,182,212,0.18)] space-y-6 pb-24 sm:pb-8"
+          >
           {/* Top Close Button */}
           <button
             type="button"
@@ -1332,8 +1349,9 @@ export function ListConferenceModal({
               </div>
             </>
           )}
+          </motion.div>
         </motion.div>
-      </div>
+      )}
     </AnimatePresence>
   );
 }

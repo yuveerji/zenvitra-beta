@@ -12,7 +12,6 @@ interface AddMunExperienceModalProps {
 }
 
 const COMMON_CONFERENCES = [
-  'ZEN.DIPLOMACY 2026',
   'Harvard National MUN (HNMUN)',
   'Harvard WorldMUN',
   'The Hague International MUN (THIMUN)',
@@ -165,7 +164,7 @@ export default function AddMunExperienceModal({
               required
               value={conferenceName}
               onChange={(e) => setConferenceName(e.target.value)}
-              placeholder="e.g. ZEN.DIPLOMACY 2026 or Harvard WorldMUN"
+              placeholder="e.g. Harvard WorldMUN or Oxford MUN"
               className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-sm font-sans text-white placeholder-neutral-500 focus:outline-none focus:border-cyan-400 transition"
             />
             {/* Quick Suggestions */}

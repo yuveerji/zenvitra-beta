@@ -2,131 +2,191 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ShieldCheck, Sun, BookOpen, Users, HeartHandshake, ArrowRight, Zap } from 'lucide-react';
-import { AuroraBackground } from '@/components/ui/AuroraBackground';
-import { AnimatedSection, StaggerChildren, StaggerItem } from '@/components/ui/AnimatedSection';
-import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
-import { SpotlightCard } from '@/components/ui/SpotlightCard';
+import { ArrowRight, ArrowUpRight, Sun, BookOpen, Users, HeartHandshake } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
 
 export default function ImpactPage() {
   const grantDeployments = [
-    { title: 'Rural School Digital & Solar Labs', location: 'India Focus', status: 'Cycle 1 Scheduled', metric: 'Next 6-Month Cycle Allocation', icon: Sun },
-    { title: 'Youth Media & Open Press Fellowships', location: 'Pan-India & Global Cohort', status: 'Applications Open', metric: 'Direct Sovereign Stipends', icon: BookOpen },
-    { title: 'Model UN & Global Summit Scholarships', location: 'Verified Need-Based Candidates', status: 'Escrow Allocated', metric: '100% Fee Waivers & Travel Aid', icon: Users },
-    { title: 'Civic Innovation & Hardware Grants', location: 'Open Grassroots Prototypes', status: 'Review in Progress', metric: 'Milestone Disbursals', icon: HeartHandshake },
+    {
+      index: '01',
+      title: 'Rural School Digital & Solar Labs',
+      location: 'India Focus',
+      status: 'Cycle 1 Scheduled',
+      metric: 'Next 6-Month Cycle Allocation',
+      icon: Sun,
+    },
+    {
+      index: '02',
+      title: 'Youth Media & Open Press Fellowships',
+      location: 'Pan-India & Global Cohort',
+      status: 'Applications Open',
+      metric: 'Direct Sovereign Stipends',
+      icon: BookOpen,
+    },
+    {
+      index: '03',
+      title: 'Model UN & Global Summit Scholarships',
+      location: 'Verified Need-Based Candidates',
+      status: 'Escrow Allocated',
+      metric: 'Fee Waivers & Travel Aid',
+      icon: Users,
+    },
+    {
+      index: '04',
+      title: 'Civic Innovation & Hardware Grants',
+      location: 'Open Grassroots Prototypes',
+      status: 'Review in Progress',
+      metric: 'Milestone Disbursals',
+      icon: HeartHandshake,
+    },
   ];
 
   return (
-    <div className="min-h-screen bg-[#030405] text-white overflow-x-hidden font-sans relative pt-16 sm:pt-20">
+    <div className="min-h-screen ultra-midnight text-[#F4F2ED] overflow-x-clip ultra-ui">
       <Navbar />
-      <AuroraBackground />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-12 py-12 space-y-16">
-
-        <AnimatedSection className="space-y-6 text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs font-mono">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>THE 10% PROFIT CIVIC ENDOWMENT</span>
-          </div>
-          <h1 className="font-display font-bold text-4xl sm:text-6xl text-white tracking-tight leading-[1.08]">
-            Audited, verifiable <span className="text-neutral-300 font-serif italic font-light">youth grants ledger.</span>
-          </h1>
-          <p className="text-neutral-300 text-base sm:text-lg max-w-2xl font-light leading-relaxed font-sans">
-            Exactly <strong className="text-white font-semibold">10% of all net platform profits</strong> on ZENVITRA is directly returned to students, rural school computer labs, and delegate scholarships. Executed <strong className="text-amber-300 font-semibold">every 6 months</strong> with radical accountability: offline handover videos and itemized purchase receipts broadcast publicly across <strong className="text-cyan-300 font-semibold">ZEN.FLUX</strong> and official social channels.
-          </p>
-        </AnimatedSection>
-
-        {/* Live Sovereign Escrow Architecture */}
-        <AnimatedSection>
-          <SpotlightCard paddingClassName="p-8 sm:p-10">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-              <div className="space-y-1">
-                <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-wider">PROFIT ENDOWMENT RATIO</span>
-                <div className="font-display font-bold text-3xl sm:text-4xl text-emerald-400">
-                  10.0%
-                </div>
-                <p className="text-[11px] font-mono text-neutral-400">Net Platform Profits</p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-wider">DISTRIBUTION CADENCE</span>
-                <div className="font-display font-bold text-3xl sm:text-4xl text-amber-400">
-                  Every 6 Mos
-                </div>
-                <p className="text-[11px] font-mono text-neutral-400">2 Cycles Every Year</p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-wider">ACCOUNTABILITY PROOF</span>
-                <div className="font-display font-bold text-3xl sm:text-4xl text-cyan-400">
-                  ZEN.FLUX
-                </div>
-                <p className="text-[11px] font-mono text-neutral-400">Offline Videos &amp; Receipts</p>
-              </div>
+      <main>
+        {/* Opening Masthead (Midnight) */}
+        <section className="ultra-midnight ultra-blueprint-dark pt-32 sm:pt-40 pb-20 sm:pb-28 px-6 sm:px-10 lg:px-16 border-b border-[rgba(191,198,208,0.16)]">
+          <div className="max-w-[1440px] mx-auto space-y-10">
+            <div className="flex flex-wrap items-center justify-between gap-4 ultra-meta text-[10px] uppercase tracking-[0.26em] text-[#4169E1]">
+              <span>Impact &amp; Transparency Ledger</span>
+              <span className="text-[#A4ADBA]">Constitutional Endowment</span>
             </div>
-          </SpotlightCard>
-        </AnimatedSection>
 
-        {/* Deployments Architecture */}
-        <div className="space-y-6 text-left">
-          <AnimatedSection className="flex items-center justify-between pb-4 border-b border-white/10">
-            <h2 className="font-display font-bold text-2xl text-white">Grant Allocation Vectors</h2>
-            <span className="font-mono text-xs text-neutral-500">CONSTITUTIONAL VECTORS</span>
-          </AnimatedSection>
+            <h1 className="ultra-display font-bold text-[clamp(2.8rem,7.8vw,7rem)] text-[#F4F2ED] max-w-5xl leading-[0.92]">
+              Participation should{' '}
+              <span className="ultra-editorial italic font-normal text-[#BFC6D0]">
+                mean something.
+              </span>
+            </h1>
 
-          <StaggerChildren className="grid grid-cols-1 sm:grid-cols-2 gap-6" staggerDelay={0.1}>
-            {grantDeployments.map((g, idx) => {
-              const Icon = g.icon;
-              return (
-                <StaggerItem key={idx}>
-                  <SpotlightCard paddingClassName="p-7">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <span className="font-mono text-xs text-emerald-300 font-bold px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30">
-                          10% ALLOCATION
-                        </span>
-                      </div>
-                      <div className="space-y-1">
-                        <h3 className="font-display font-medium text-lg text-white group-hover:text-emerald-200 transition-colors">{g.title}</h3>
-                        <p className="text-xs text-cyan-300/80 font-mono">{g.location}</p>
-                      </div>
-                      <div className="pt-3 border-t border-white/5 flex items-center justify-between text-xs font-mono text-neutral-300">
-                        <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          MANDATE: DIRECT YOUTH
-                        </span>
-                        <span className="text-neutral-400 font-medium">{g.metric}</span>
+            <p className="text-base sm:text-lg text-[#A4ADBA] max-w-2xl leading-relaxed">
+              Zenvitra commits <strong className="text-[#F4F2ED] font-semibold">10% of all net platform profits</strong> directly to students, rural school computer labs, and delegate scholarships — executed <strong className="text-[#F4F2ED] font-semibold">every 6 months</strong> with itemized purchase receipts and public documentation across <strong className="text-[#4169E1] font-semibold">ZEN.FLUX</strong> and official channels.
+            </p>
+          </div>
+        </section>
+
+        {/* Ratio Architecture (Ivory Contrast Band) */}
+        <section className="ultra-ivory px-6 sm:px-10 lg:px-16 py-20 sm:py-28 border-b border-[rgba(11,16,29,0.16)]">
+          <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[rgba(11,16,29,0.18)] border-y border-[rgba(11,16,29,0.2)]">
+            <div className="py-10 md:px-8 first:md:pl-0 space-y-2">
+              <span className="ultra-meta text-[10px] uppercase tracking-[0.22em] text-[#4B5364]">
+                Profit Endowment Ratio
+              </span>
+              <div className="ultra-display font-bold text-6xl sm:text-7xl text-[#0B101D]">
+                10.0%
+              </div>
+              <p className="ultra-meta text-[11px] text-[#4169E1]">Net Platform Profits</p>
+            </div>
+
+            <div className="py-10 md:px-8 space-y-2">
+              <span className="ultra-meta text-[10px] uppercase tracking-[0.22em] text-[#4B5364]">
+                Distribution Cadence
+              </span>
+              <div className="ultra-display font-bold text-5xl sm:text-6xl text-[#0B101D]">
+                6 Months
+              </div>
+              <p className="ultra-meta text-[11px] text-[#4B5364]">2 Public Cycles Per Year</p>
+            </div>
+
+            <div className="py-10 md:px-8 last:md:pr-0 space-y-2">
+              <span className="ultra-meta text-[10px] uppercase tracking-[0.22em] text-[#4B5364]">
+                Accountability Proof
+              </span>
+              <div className="ultra-display font-bold text-5xl sm:text-6xl text-[#0B101D]">
+                ZEN.FLUX
+              </div>
+              <p className="ultra-meta text-[11px] text-[#4B5364]">Receipts &amp; Field Video Proof</p>
+            </div>
+          </div>
+
+          <p className="max-w-3xl ultra-meta text-[11px] text-[#4B5364] mt-8 leading-relaxed">
+            Transparency note: We publish zero fabricated beneficiary counts or unverified donation totals. Completed distributions will be logged here with itemized documentation once executed.
+          </p>
+        </section>
+
+        {/* Grant Allocation Vectors (Deep Navy Horizontal Ledger) */}
+        <section className="ultra-navy px-6 sm:px-10 lg:px-16 py-24 sm:py-32 border-b border-[rgba(191,198,208,0.16)]">
+          <div className="max-w-[1440px] mx-auto space-y-12">
+            <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[rgba(191,198,208,0.18)]">
+              <h2 className="ultra-display text-3xl sm:text-5xl font-bold text-[#F4F2ED]">
+                Grant Allocation Vectors
+              </h2>
+              <span className="ultra-meta text-[10px] uppercase tracking-[0.24em] text-[#A4ADBA]">
+                Constitutional Vectors
+              </span>
+            </div>
+
+            <div className="divide-y divide-[rgba(191,198,208,0.16)] border-b border-[rgba(191,198,208,0.16)]">
+              {grantDeployments.map((g) => {
+                const Icon = g.icon;
+                return (
+                  <div
+                    key={g.index}
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8 sm:py-10 items-baseline"
+                  >
+                    <div className="lg:col-span-1 ultra-editorial italic text-3xl text-[#4169E1]">
+                      {g.index}
+                    </div>
+                    <div className="lg:col-span-5 flex items-center gap-4">
+                      <Icon className="w-5 h-5 text-[#BFC6D0] shrink-0" />
+                      <div>
+                        <h3 className="ultra-editorial italic text-2xl text-[#F4F2ED]">{g.title}</h3>
+                        <p className="ultra-meta text-[10px] uppercase tracking-[0.2em] text-[#A4ADBA] mt-1">
+                          {g.location}
+                        </p>
                       </div>
                     </div>
-                  </SpotlightCard>
-                </StaggerItem>
-              );
-            })}
-          </StaggerChildren>
-        </div>
-
-        {/* CTA */}
-        <AnimatedSection>
-          <SpotlightCard paddingClassName="p-8 sm:p-12">
-            <div className="text-center space-y-4">
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-white">Support or Apply for a Youth Grant</h3>
-              <p className="text-xs sm:text-sm text-neutral-400 max-w-md mx-auto font-sans font-light">
-                Are you a student building clean tech, media, or community diplomacy? Apply for direct funding.
-              </p>
-              <div className="flex justify-center gap-4 pt-2">
-                <Link
-                  href="/events?action=list"
-                  className="px-6 py-3 rounded-full bg-white text-black font-mono text-xs font-semibold hover:bg-neutral-200 transition btn-glow"
-                >
-                  List Civic Summit or Conference
-                </Link>
-              </div>
+                    <div className="lg:col-span-3 ultra-meta text-xs text-[#BFC6D0]">
+                      {g.metric}
+                    </div>
+                    <div className="lg:col-span-3 lg:text-right ultra-meta text-[10px] uppercase tracking-[0.22em] text-[#4169E1]">
+                      {g.status}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          </SpotlightCard>
-        </AnimatedSection>
-      </div>
+          </div>
+        </section>
+
+        {/* Closing Action */}
+        <section className="ultra-midnight px-6 sm:px-10 lg:px-16 py-24 sm:py-32 overflow-x-clip">
+          <div className="max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="space-y-4 min-w-0">
+              <span className="ultra-meta text-[10px] uppercase tracking-[0.26em] text-[#4169E1]">
+                Apply or Contribute
+              </span>
+              <h2 className="ultra-display text-3xl sm:text-5xl font-bold text-[#F4F2ED]">
+                Support or apply for{' '}
+                <span className="ultra-editorial italic font-normal text-[#BFC6D0]">
+                  a youth grant.
+                </span>
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-6 shrink-0">
+              <Link
+                href="/events?action=list"
+                className="px-7 py-4 bg-[#F4F2ED] text-[#080D19] hover:bg-[#4169E1] hover:text-[#F4F2ED] transition-colors ultra-meta text-xs font-bold uppercase tracking-[0.2em] inline-flex items-center gap-2.5"
+              >
+                <span>List Civic Summit</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/constitution"
+                className="ultra-link ultra-meta text-xs uppercase tracking-[0.2em] text-[#BFC6D0] hover:text-[#F4F2ED]"
+              >
+                <span>Read Constitution</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
     </div>
   );
 }

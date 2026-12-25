@@ -320,11 +320,11 @@ export default function ZenChitsPage() {
 
           <div className="mt-3 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] p-3">
             <div className="grid h-9 w-9 place-items-center rounded-lg bg-violet-400/10 text-xs font-bold text-violet-300">
-              ZD
+              ZM
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[10px] font-bold">
-                ZEN.DIPLOMACY MUN
+                ZENVITRA MUN
               </p>
               <p className="mt-1 text-[10px] text-zinc-500">
                 Committee Chamber

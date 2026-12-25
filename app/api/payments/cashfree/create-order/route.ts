@@ -37,10 +37,17 @@ export async function POST(req: NextRequest) {
 
     // Construct base return URL if not provided
     // Cashfree Production and Sandbox API strictly enforce HTTPS for return_url and notify_url.
-    let baseOrigin = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL;
+    const incomingHost = req.headers.get('host') || req.headers.get('origin') || '';
+    const isTVC = incomingHost.includes('thevichaarcouncil') || (returnUrl && returnUrl.includes('thevichaarcouncil'));
+
+    let baseOrigin = isTVC
+      ? (process.env.TVC_DOMAIN || 'https://thevichaarcouncil.in')
+      : (process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL);
+
     if (!baseOrigin || baseOrigin.includes('localhost')) {
-      const host = req.headers.get('host') || 'zenvitra.xyz';
-      baseOrigin = host.includes('localhost') ? 'https://zenvitra.xyz' : `https://${host}`;
+      const defaultHost = isTVC ? 'thevichaarcouncil.in' : 'zenvitra.xyz';
+      const host = incomingHost || defaultHost;
+      baseOrigin = host.includes('localhost') ? `https://${defaultHost}` : `https://${host}`;
     } else if (!baseOrigin.startsWith('https://')) {
       baseOrigin = baseOrigin.replace(/^http:\/\//, 'https://');
     }

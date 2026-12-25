@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { BACKDROP_VARIANTS, MODAL_PANEL_VARIANTS } from '@/lib/motion';
+import { useModalAccessibility } from '@/components/motion/MotionPrimitives';
 import {
   X,
   Search,
@@ -154,18 +156,32 @@ export function ZenithApplicationStatusModal({
     }
   };
 
-  if (!isOpen) return null;
+  useModalAccessibility(isOpen, onClose);
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+      {isOpen && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 15 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          transition={{ duration: 0.2 }}
-          className="relative w-full max-w-xl rounded-3xl bg-[#090b12] border border-amber-500/30 shadow-[0_0_50px_rgba(245,158,11,0.15)] p-5 sm:p-7 space-y-6 my-6 max-h-[90vh] flex flex-col text-left"
+          key="status-modal-backdrop"
+          variants={BACKDROP_VARIANTS}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Track Application Status"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto"
         >
+          <motion.div
+            key="status-modal-panel"
+            variants={MODAL_PANEL_VARIANTS}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-xl rounded-3xl bg-[#090b12] border border-amber-500/30 shadow-[0_0_50px_rgba(245,158,11,0.15)] p-5 sm:p-7 space-y-6 my-6 max-h-[90vh] flex flex-col text-left"
+          >
           {/* Header */}
           <div className="flex items-start justify-between border-b border-white/10 pb-4 shrink-0">
             <div className="space-y-1">
@@ -358,8 +374,9 @@ export function ZenithApplicationStatusModal({
               Close
             </button>
           </div>
+          </motion.div>
         </motion.div>
-      </div>
+      )}
     </AnimatePresence>
   );
 }

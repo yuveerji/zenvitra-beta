@@ -150,7 +150,7 @@ export async function POST(req: NextRequest) {
                 credTitle = 'ZEN.PRO Verified Scholar Badge';
                 credType = 'STUDENT_BADGE';
               } else if (productId === 'DIPLOMACY_MUN') {
-                credTitle = 'ZEN.DIPLOMACY 2026 Sovereign Delegate Pass';
+                credTitle = 'ZENVITRA Summit Delegate Pass';
                 credType = 'EVENT_PASS';
               } else if (productId === 'PULSE_MEMBERSHIP') {
                 credTitle = 'ZEN.PULSE Annual Delegate Pass';

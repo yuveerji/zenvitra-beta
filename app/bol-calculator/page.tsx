@@ -42,6 +42,13 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { useAuth } from "@/context/AuthContext";
+import {
+  isFounderOrCoFounder,
+  isAdmin,
+  isFounderSessionActive,
+  isAdminSessionActive,
+} from "@/lib/founderControl";
 
 // ── TYPES & INTERFACES ──
 
@@ -396,11 +403,23 @@ function MetricCard({
 // ── MAIN BOL CALCULATOR APPLICATION ──
 
 export default function BOLCalculator() {
+  const { profile, isLoading: authLoading } = useAuth();
   const [data, setData] = useState<EventData>(initialData);
   const [loaded, setLoaded] = useState(false);
   const [activeTab, setActiveTab] = useState("overview");
   const [copiedSummary, setCopiedSummary] = useState(false);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
+  const [isAuthorized, setIsAuthorized] = useState(false);
+
+  useEffect(() => {
+    const id = profile?.username || profile?.email || "";
+    const allowed =
+      isFounderSessionActive() ||
+      isAdminSessionActive() ||
+      isFounderOrCoFounder(id, profile?.role, profile?.id) ||
+      isAdmin(id, profile?.role);
+    setIsAuthorized(allowed);
+  }, [profile]);
 
   // Load from localStorage or clean initialize
   useEffect(() => {
@@ -755,13 +774,39 @@ export default function BOLCalculator() {
     { id: "scenarios", label: "Scenario Modeler", icon: Sliders, count: scenarios.length },
   ];
 
-  if (!loaded) {
+  if (!loaded || authLoading) {
     return (
-      <div className="min-h-screen bg-[#030712] flex items-center justify-center text-white font-mono text-xs">
+      <div className="min-h-screen bg-[#080D19] flex items-center justify-center text-[#F4F2ED] ultra-meta text-xs">
         <div className="flex items-center gap-2">
-          <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
-          <span>INITIALIZING BOL! FINANCIAL ENGINE...</span>
+          <div className="w-2 h-2 rounded-full bg-[#4169E1] animate-ping" />
+          <span>VERIFYING ACCESS...</span>
         </div>
+      </div>
+    );
+  }
+
+  if (!isAuthorized) {
+    return (
+      <div className="min-h-screen bg-[#080D19] text-[#F4F2ED] flex flex-col justify-between font-sans">
+        <Navbar />
+        <main className="flex-1 flex flex-col items-center justify-center px-6 py-32 text-center space-y-5">
+          <span className="ultra-meta text-[10px] uppercase tracking-[0.26em] text-[#4169E1] font-bold">
+            Restricted Tool
+          </span>
+          <h1 className="ultra-display text-3xl sm:text-5xl font-bold text-[#F4F2ED]">
+            Page not available.
+          </h1>
+          <p className="text-sm text-[#A4ADBA] max-w-md leading-relaxed">
+            This internal planning tool is restricted to authorized ZENVITRA organizers and leadership.
+          </p>
+          <Link
+            href="/"
+            className="px-7 py-3.5 bg-[#F4F2ED] text-[#080D19] hover:bg-[#4169E1] hover:text-[#F4F2ED] transition-colors ultra-meta text-xs font-bold uppercase tracking-[0.2em]"
+          >
+            Return Home
+          </Link>
+        </main>
+        <Footer />
       </div>
     );
   }

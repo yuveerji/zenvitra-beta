@@ -574,7 +574,7 @@ export default function ZenFormsHubPage() {
                   <div className="p-4 space-y-2 rounded-b-2xl bg-[#0d1017]">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex-1 min-w-0">
-                        {(form.slug === 'zen-diplomacy-2026' || form.slug === 'zen-secretariat-2026') && (
+                        {form.slug === 'zen-secretariat-2026' && (
                           <span className="inline-block px-2 py-0.5 rounded text-[8px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-1">
                             CONFIGURABLE TEMPLATE & LIVE FORM
                           </span>
@@ -658,7 +658,7 @@ export default function ZenFormsHubPage() {
                             </button>
 
                             {/* Reset option for Secretariat and Diplomacy */}
-                            {(form.slug === 'zen-diplomacy-2026' || form.slug === 'zen-secretariat-2026') && (
+                            {form.slug === 'zen-secretariat-2026' && (
                               <button
                                 onClick={() => {
                                   if (confirm(`Reset "${form.title}" to default template?`)) {

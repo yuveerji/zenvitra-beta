@@ -90,23 +90,23 @@ export function CustomSelect({
         onKeyDown={handleKeyDown}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        className={`w-full px-4 py-3 rounded-2xl bg-white/[0.03] border text-left flex items-center justify-between gap-3 transition-all duration-200 cursor-pointer select-none group shadow-inner ${
+        className={`w-full px-4 py-3 border text-left flex items-center justify-between gap-3 transition-colors duration-200 cursor-pointer select-none group bg-[var(--color-surface)] ${
           isOpen
-            ? 'border-cyan-400/80 ring-2 ring-cyan-500/20 bg-white/[0.06] shadow-[0_0_20px_rgba(6,182,212,0.15)]'
-            : 'border-white/10 hover:border-white/20 hover:bg-white/[0.05]'
+            ? 'border-[var(--color-accent)] ring-1 ring-[var(--color-accent)]'
+            : 'border-[var(--color-border)] hover:border-[var(--color-border-strong)]'
         } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
       >
         <div className="flex items-center gap-3 min-w-0 flex-1">
           {SelectedIcon && (
-            <div className="w-7 h-7 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400 shrink-0 shadow-sm">
+            <div className="w-7 h-7 bg-[var(--color-accent-soft)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)] shrink-0">
               <SelectedIcon className="w-3.5 h-3.5" />
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <div className="text-xs font-semibold text-white truncate flex items-center gap-2">
+            <div className="text-xs font-semibold text-[var(--color-text-primary)] truncate flex items-center gap-2">
               <span>{selectedOption ? selectedOption.label : placeholder}</span>
               {selectedOption?.badge && (
-                <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 uppercase tracking-wider">
+                <span className="px-1.5 py-0.5 text-[9px] ultra-meta font-bold bg-[var(--color-accent-soft)] border border-[var(--color-border)] text-[var(--color-accent)] uppercase tracking-wider">
                   {selectedOption.badge}
                 </span>
               )}
@@ -116,8 +116,8 @@ export function CustomSelect({
 
         <div className="flex items-center gap-2 shrink-0">
           <ChevronDown
-            className={`w-4 h-4 text-neutral-400 group-hover:text-cyan-400 transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-cyan-400' : ''
+            className={`w-4 h-4 text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] transition-transform duration-200 ${
+              isOpen ? 'rotate-180 text-[var(--color-accent)]' : ''
             }`}
           />
         </div>
@@ -131,9 +131,9 @@ export function CustomSelect({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute left-0 right-0 top-full mt-2 z-50 p-2 rounded-2xl bg-[#090b12]/95 border border-white/15 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_25px_rgba(6,182,212,0.12)] space-y-1 overflow-hidden"
+            className="absolute left-0 right-0 top-full mt-2 z-50 p-1.5 bg-[var(--color-surface-elevated)] border border-[var(--color-border-strong)] shadow-[var(--shadow-elevated)] space-y-1 overflow-hidden"
           >
-            <div className="max-h-64 overflow-y-auto no-scrollbar space-y-1 p-0.5">
+            <div className="max-h-64 overflow-y-auto no-scrollbar space-y-0.5 p-0.5">
               {options.map((option) => {
                 const isSelected = option.value === value;
                 const OptionIcon = option.icon;
@@ -146,19 +146,19 @@ export function CustomSelect({
                       onChange(option.value);
                       setIsOpen(false);
                     }}
-                    className={`w-full p-2.5 rounded-xl text-left transition-all duration-150 flex items-center justify-between gap-3 cursor-pointer group border ${
+                    className={`w-full p-2.5 text-left transition-colors duration-150 flex items-center justify-between gap-3 cursor-pointer group border ${
                       isSelected
-                        ? 'bg-gradient-to-r from-cyan-500/15 via-cyan-500/10 to-transparent border-cyan-400/40 text-white shadow-sm'
-                        : 'bg-transparent border-transparent hover:bg-white/[0.05] hover:border-white/10 text-neutral-300 hover:text-white'
+                        ? 'bg-[var(--color-accent-soft)] border-[var(--color-accent)] text-[var(--color-text-primary)]'
+                        : 'bg-transparent border-transparent hover:bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       {OptionIcon && (
                         <div
-                          className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                          className={`w-8 h-8 flex items-center justify-center shrink-0 transition-colors border ${
                             isSelected
-                              ? 'bg-cyan-500/20 border border-cyan-400/40 text-cyan-300'
-                              : 'bg-white/5 border border-white/10 text-neutral-400 group-hover:text-white group-hover:border-white/20'
+                              ? 'bg-[var(--color-accent-soft)] border-[var(--color-accent)] text-[var(--color-accent)]'
+                              : 'bg-[var(--color-bg-secondary)] border-[var(--color-border)] text-[var(--color-text-muted)]'
                           }`}
                         >
                           <OptionIcon className="w-4 h-4" />
@@ -166,17 +166,17 @@ export function CustomSelect({
                       )}
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className={`text-xs font-semibold ${isSelected ? 'text-cyan-300' : 'text-white'}`}>
+                          <span className={`text-xs font-semibold ${isSelected ? 'text-[var(--color-accent)]' : 'text-[var(--color-text-primary)]'}`}>
                             {option.label}
                           </span>
                           {option.badge && (
-                            <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-white/5 border border-white/10 text-neutral-400 uppercase">
+                            <span className="px-1.5 py-0.5 text-[9px] ultra-meta bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-text-muted)] uppercase">
                               {option.badge}
                             </span>
                           )}
                         </div>
                         {option.description && (
-                          <p className="text-[10px] text-neutral-400 font-mono leading-tight mt-0.5 truncate">
+                          <p className="text-[10px] text-[var(--color-text-muted)] ultra-meta leading-tight mt-0.5 truncate">
                             {option.description}
                           </p>
                         )}
@@ -184,7 +184,7 @@ export function CustomSelect({
                     </div>
 
                     {isSelected && (
-                      <div className="w-5 h-5 rounded-full bg-cyan-400/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0 shadow-[0_0_8px_rgba(6,182,212,0.4)]">
+                      <div className="w-5 h-5 bg-[var(--color-accent)] text-[#F4F2ED] flex items-center justify-center shrink-0">
                         <Check className="w-3 h-3" />
                       </div>
                     )}

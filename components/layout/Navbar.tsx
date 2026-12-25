@@ -61,6 +61,8 @@ import {
   isCurrentSessionFounderOrCoFounder 
 } from '@/lib/founderControl';
 import { motion, AnimatePresence } from 'framer-motion';
+import { DROPDOWN_VARIANTS, MOTION_EASE, MOTION_DURATION } from '@/lib/motion';
+import { ThemeSelector } from '@/components/theme/ThemeSelector';
 
 export interface NavbarProps {
   hasPlatformSidebar?: boolean;
@@ -86,18 +88,14 @@ export function Navbar({
 
   const primaryNavLinks = [
     { name: 'About', href: '/about', icon: Sparkles },
-    { name: 'Dias', href: '/dias', icon: Gavel },
-    { name: 'Constitution', href: '/constitution', icon: Scale },
-    { name: 'Discussions', href: '/discussions', icon: Radio },
-    { name: 'Summits', href: '/events', icon: Calendar },
-    { name: 'News', href: '/news', icon: FileText },
-    { name: 'Pricing', href: '/pricing', icon: Crown },
+    { name: 'Experiences', href: '/events', icon: Calendar },
+    { name: 'Community', href: '/discussions', icon: Radio },
+    { name: 'Journal', href: '/news', icon: FileText },
   ];
 
   const secondaryNavLinks = [
     { name: 'Event Setup Studio', href: '/events?create=true', icon: Calendar, tag: 'Studio', desc: 'Deploy Diplomatic Summits, Passes, Agendas & Custom Registration Forms' },
     { name: 'About Zenvitra', href: '/about', icon: Sparkles, tag: 'Genesis', desc: 'The Foundational Architecture, 4 Chambers & Sovereign Mission' },
-    { name: 'ZEN.APPS', href: '/apps', icon: Orbit, tag: 'Mind Map', desc: 'Interactive 360° Circular Ecosystem Mind Map & 7 Radial Clusters' },
     { name: 'ZENVITRA MUN DIAS', href: '/dias', icon: Gavel, tag: 'Summit OS', desc: 'Live Diplomatic Floor, Procedural Gavel & Parliamentary Control' },
     { name: 'Model UN CV', href: '/cv', icon: Award, tag: 'Dossier', desc: 'Sovereign Diplomatic MUN CV, Verified Accreditations & Track Record' },
     { name: "Who's Core Team", href: '/team', icon: Users, tag: 'Leadership', desc: "Who's Your Core Team? Sovereign Leadership, Co-Founders & Architects" },
@@ -136,6 +134,7 @@ export function Navbar({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [ecosystemDropdownOpen, setEcosystemDropdownOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const ecosystemRef = useRef<HTMLDivElement>(null);
@@ -158,6 +157,7 @@ export function Navbar({
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      setScrolled(currentScrollY > 24);
       if (currentScrollY <= 20) {
         setShowNavbar(true);
       } else if (currentScrollY > 80 && currentScrollY > lastScrollY) {
@@ -384,9 +384,14 @@ export function Navbar({
           showNavbar ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
         }`}
       >
-        {/* Backdrop Glass & Edge Glow */}
-        <div className="absolute inset-0 bg-[#030405]/92 backdrop-blur-2xl" />
-        <div className="absolute bottom-0 left-0 h-[1px] w-full bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+        {/* Backdrop: Theme-aware solid Midnight / Ivory surface behind nav & drawer */}
+        <div
+          className={`absolute inset-0 pointer-events-none transition-colors duration-200 bg-[var(--color-nav-bg)] border-b ${
+            scrolled || pathname !== '/'
+              ? 'border-[var(--color-border-strong)]'
+              : 'border-[var(--color-nav-border)]'
+          }`}
+        />
 
         {/* Navbar Container scaled to 88% so all controls fit cleanly in frame */}
         <nav 
@@ -441,7 +446,7 @@ export function Navbar({
               </div>
 
               <span
-                className="uppercase text-[#f5f1ea] select-none tracking-[0.13em] sm:tracking-[0.15em] text-base sm:text-lg font-bold whitespace-nowrap group-hover:text-white transition-colors"
+                className="uppercase text-[var(--color-text-primary)] select-none tracking-[0.13em] sm:tracking-[0.15em] text-base sm:text-lg font-bold whitespace-nowrap group-hover:text-[var(--color-accent)] transition-colors"
                 style={{
                   fontFamily: 'Clash Display, var(--font-space), sans-serif',
                 }}
@@ -460,22 +465,22 @@ export function Navbar({
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`group relative px-2.5 xl:px-3 py-1.5 rounded-xl transition-all duration-200 flex items-center justify-center shrink-0 ${
-                    isActive 
-                      ? 'bg-white/[0.08] text-white font-medium' 
-                      : 'text-neutral-400 hover:text-white hover:bg-white/[0.04]'
+                  className={`group relative px-2.5 xl:px-3 py-1.5 transition-colors duration-200 flex items-center justify-center shrink-0 ${
+                    isActive
+                      ? 'text-[var(--color-text-primary)] font-semibold'
+                      : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
                   }`}
                 >
-                  <span className="font-display uppercase text-[11px] xl:text-xs font-bold tracking-[0.14em] transition-colors whitespace-nowrap">
+                  <span className="ultra-meta uppercase text-[11px] font-semibold tracking-[0.16em] transition-colors whitespace-nowrap">
                     {link.name}
                   </span>
 
-                  {/* Active glowing indicator */}
+                  {/* Architectural hairline active indicator */}
                   <div
-                    className={`absolute -bottom-1 left-2.5 right-2.5 h-[2px] rounded-full transition-all duration-300 origin-center ${
+                    className={`absolute -bottom-1 left-2.5 right-2.5 h-[2px] transition-all duration-300 origin-center ${
                       isActive
-                        ? 'opacity-100 scale-x-100 bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]'
-                        : 'opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100 bg-white/70 shadow-[0_0_8px_rgba(255,255,255,0.5)]'
+                        ? 'opacity-100 scale-x-100 bg-[var(--color-accent)]'
+                        : 'opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100 bg-[var(--color-text-primary)]'
                     }`}
                   />
                 </Link>
@@ -496,6 +501,9 @@ export function Navbar({
             <div className="hidden sm:block">
               <SocialHoverMenu onOpenFullModal={() => setSocialMindMapOpen(true)} />
             </div>
+
+            {/* Global Theme Switcher (LIGHT / DARK / SYSTEM) */}
+            <ThemeSelector variant="compact" align="right" />
 
             {/* ZENVITRA Test Node Sandbox Launcher */}
             <Link
@@ -561,19 +569,17 @@ export function Navbar({
                   <AnimatePresence>
                     {userDropdownOpen && (
                       <motion.div
-                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                        transition={{ duration: 0.15 }}
-                        style={{ backgroundColor: '#07080d' }}
-                        className="absolute right-0 top-11 w-64 rounded-2xl border border-white/15 bg-[#07080d] shadow-[0_25px_80px_rgba(0,0,0,0.98),0_0_40px_rgba(0,0,0,0.95)] p-2 z-[100] text-left"
+                        variants={DROPDOWN_VARIANTS}
+                        initial="hidden"
+                        animate="visible"
+                        exit="exit"
+                        className="origin-top-right absolute right-0 top-11 w-64 border border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] shadow-[var(--shadow-elevated)] p-2 z-[100] text-left"
                       >
-                        <div className="p-2.5 border-b border-white/10 mb-1.5 bg-white/[0.04] rounded-xl space-y-1">
+                        <div className="p-2.5 border-b border-[var(--color-border)] mb-1.5 bg-[var(--color-bg-secondary)] space-y-1">
                           <div className="flex items-center justify-between gap-2">
-                            <p className="text-xs font-bold text-white truncate">{displayName}</p>
-
+                            <p className="text-xs font-bold text-[var(--color-text-primary)] truncate">{displayName}</p>
                           </div>
-                          <p className="text-[10px] font-mono text-neutral-400 capitalize">
+                          <p className="text-[10px] ultra-meta text-[var(--color-text-muted)] capitalize">
                             @{userHandle} • {(profile?.role || localUserSession?.role || 'member').replace('_', ' ')}
                           </p>
                         </div>
@@ -759,12 +765,27 @@ export function Navbar({
           {mobileMenuOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
+              animate={{
+                opacity: 1,
+                height: 'auto',
+                transition: { duration: MOTION_DURATION.drawerOpen, ease: MOTION_EASE.enter },
+              }}
+              exit={{
+                opacity: 0,
+                height: 0,
+                transition: { duration: MOTION_DURATION.drawerClose, ease: MOTION_EASE.exit },
+              }}
               style={{ zoom: '88%' }}
-              className="lg:hidden border-b border-white/10 bg-[#060608]/98 backdrop-blur-3xl px-4 sm:px-6 py-5 space-y-4 text-left shadow-2xl max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain [zoom:0.88]"
+              className="relative z-10 lg:hidden border-b border-[var(--color-border-strong)] bg-[var(--color-nav-bg)] px-4 sm:px-6 pt-5 pb-16 space-y-4 text-left shadow-[var(--shadow-elevated)] max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain [zoom:0.88]"
             >
+              {/* Mobile Theme Preference Strip */}
+              <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--color-border)]">
+                <span className="ultra-meta text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-muted)]">
+                  Appearance
+                </span>
+                <ThemeSelector variant="segmented" />
+              </div>
+
               {/* Navigation Links Grid */}
               <div className="grid grid-cols-2 gap-2 font-display text-xs tracking-wider uppercase">
                 {allNavLinks.map((link) => {
@@ -919,18 +940,6 @@ export function Navbar({
                   </div>
                   <span className="text-[10px] text-cyan-300 font-mono">&rarr;</span>
                 </button>
-
-                <Link
-                  href="/apps"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full p-3 rounded-xl bg-purple-500/10 border border-purple-500/25 hover:border-purple-500/50 text-purple-200 flex items-center justify-between cursor-pointer hover:bg-purple-500/20 transition font-display uppercase tracking-wider text-xs"
-                >
-                  <div className="flex items-center gap-2">
-                    <Orbit className="w-4 h-4 text-purple-300 animate-spin" style={{ animationDuration: '8s' }} />
-                    <span>ZEN.APPS &bull; Circular Mind Map</span>
-                  </div>
-                  <span className="text-[10px] text-purple-300 font-mono">&rarr;</span>
-                </Link>
 
                 <button
                   type="button"

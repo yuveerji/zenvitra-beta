@@ -3,7 +3,7 @@ import { ZenForm } from '@/types/forms';
 export const ZEN_SECRETARIAT_2026_FORM_TEMPLATE: ZenForm = {
   id: 'zen-secretariat-2026-application',
   slug: 'zen-secretariat-2026',
-  title: 'ZEN.DIPLOMACY 2026 — Official Secretariat Application',
+  title: 'ZENVITRA 2026 — Official Secretariat Application',
   description: 'Executive Board & Organizing Committee Accreditation. Apply across 10 specialized departments to lead committees, delegate affairs, tech systems, design, logistics, and diplomatic relations.',
   category: 'MUN_REGISTRATION',
   theme: 'purple',
@@ -196,7 +196,7 @@ export const ZEN_SECRETARIAT_2026_FORM_TEMPLATE: ZenForm = {
       id: 'step3_sop',
       label: 'Statement of Purpose (SOP) *',
       type: 'textarea',
-      placeholder: 'Explain why you are applying for this specific department and what unique skills you bring to ZEN.DIPLOMACY (min 50 words)...',
+      placeholder: 'Explain why you are applying for this specific department and what unique skills you bring to ZENVITRA (min 50 words)...',
       required: true
     },
     {

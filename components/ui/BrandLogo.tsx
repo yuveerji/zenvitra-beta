@@ -37,13 +37,13 @@ export function BrandLogo({
         <img
           src="/assets/logo-new.png"
           alt="Zenvitra Official Logo"
-          className="w-full h-full object-contain mix-blend-screen filter drop-shadow-[0_0_8px_rgba(255,255,255,0.25)] transition-transform duration-300 brand-logo-img"
+          className="w-full h-full object-contain mix-blend-screen transition-transform duration-300 brand-logo-img"
         />
       </div>
 
       <div className="flex flex-col">
-        <span 
-          className={`uppercase text-[#f5f1ea] font-bold group-hover:text-white transition-colors leading-none ${textSizes[size]}`}
+        <span
+          className={`uppercase text-[var(--color-text-primary)] font-bold group-hover:text-[var(--color-accent)] transition-colors leading-none ${textSizes[size]}`}
           style={{
             fontFamily: 'Clash Display, var(--font-space), sans-serif',
             fontWeight: 700,
@@ -52,8 +52,8 @@ export function BrandLogo({
           ZENVITRA
         </span>
         {showTagline && (
-          <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 mt-1">
-            Sovereign Youth Platform
+          <span className="text-[10px] ultra-meta uppercase tracking-widest text-[var(--color-text-muted)] mt-1">
+            By Youth. For Youth.
           </span>
         )}
       </div>

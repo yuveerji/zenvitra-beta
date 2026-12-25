@@ -237,11 +237,11 @@ export function ZenCommsComingSoon({ appType }: ZenCommsComingSoonProps) {
         {/* Top Badges */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
           <Link
-            href="/apps"
+            href="/"
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-neutral-300 hover:text-white transition"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-blue-400" />
-            <span>Circular Ecosystem Map</span>
+            <span>Back to Home</span>
           </Link>
 
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs font-mono font-bold uppercase tracking-wider">
@@ -417,13 +417,6 @@ export function ZenCommsComingSoon({ appType }: ZenCommsComingSoonProps) {
                 Explore Available ZENVITRA Applications
               </h3>
             </div>
-            <Link
-              href="/apps"
-              className="text-xs font-mono font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1"
-            >
-              <span>View All 50+ Apps</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">

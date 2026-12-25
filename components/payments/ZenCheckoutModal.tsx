@@ -275,7 +275,7 @@ export function ZenCheckoutModal({
         credTitle = 'ZEN.PRO Verified Scholar Badge';
         credType = 'STUDENT_BADGE';
       } else if ((product as string) === 'ZEN.MUN' || (product as string) === 'DIPLOMACY_MUN') {
-        credTitle = 'ZEN.DIPLOMACY 2026 Sovereign Delegate Pass';
+        credTitle = 'ZENVITRA Summit Delegate Pass';
         credType = 'EVENT_PASS';
       } else if ((product as string) === 'ZEN_ELITE' || (product as string) === 'PULSE_MEMBERSHIP') {
         credTitle = 'ZEN.PULSE Annual Delegate Pass';

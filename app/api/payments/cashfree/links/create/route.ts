@@ -28,10 +28,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    let originUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL;
+    const incomingHost = req.headers.get('host') || req.headers.get('origin') || '';
+    const isTVC = incomingHost.includes('thevichaarcouncil') || organizer === 'TVC' || organizer === 'The Vichaar Council';
+
+    let originUrl = isTVC
+      ? (process.env.TVC_DOMAIN || 'https://thevichaarcouncil.in')
+      : (process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL);
+
     if (!originUrl || originUrl.includes('localhost')) {
-      const host = req.headers.get('host') || 'zenvitra.xyz';
-      originUrl = host.includes('localhost') ? 'https://zenvitra.xyz' : `https://${host}`;
+      const defaultHost = isTVC ? 'thevichaarcouncil.in' : 'zenvitra.xyz';
+      const host = incomingHost || defaultHost;
+      originUrl = host.includes('localhost') ? `https://${defaultHost}` : `https://${host}`;
     } else if (!originUrl.startsWith('https://')) {
       originUrl = originUrl.replace(/^http:\/\//, 'https://');
     }

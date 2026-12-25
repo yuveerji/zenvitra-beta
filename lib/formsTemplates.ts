@@ -1,5 +1,4 @@
 import { ZenForm, ZenFormTemplate, ZenFormField } from '@/types/forms';
-import { ZEN_DIPLOMACY_2026_FORM_TEMPLATE } from '@/lib/forms/ZenDiplomacyFormTemplate';
 import { ZEN_SECRETARIAT_2026_FORM_TEMPLATE } from '@/lib/forms/ZenSecretariatFormTemplate';
 import { ZENITH_SECRETARIAT_2026_FORM_TEMPLATE } from '@/lib/forms/ZenithSecretariatFormTemplate';
 
@@ -358,23 +357,8 @@ export const CSAT_FEEDBACK_TEMPLATE: ZenFormTemplate = {
 
 export const OFFICIAL_TEMPLATES: ZenFormTemplate[] = [
   {
-    id: 'tmpl_zen_diplomacy_2026',
-    title: 'ZEN.DIPLOMACY 2026 — Official Delegate Registration',
-    slug: 'zen-diplomacy-2026',
-    description: 'National Youth Diplomatic & Multilateral Assembly. Configurable 4-chamber selector (AIPPM, EMI, ECOSOC, UNSC), live matrix peeker, portfolio ranking, and experience counters.',
-    category: 'MUN_REGISTRATION',
-    theme: 'amber',
-    tags: ['Official', 'MUN', 'Diplomacy', 'Chambers', 'Matrix'],
-    author: 'Zenvitra Secretariat',
-    authorHandle: 'yuveer',
-    featured: true,
-    accentColor: '#f59e0b',
-    previewImage: '/assets/forms/template-mun.svg',
-    form: ZEN_DIPLOMACY_2026_FORM_TEMPLATE
-  },
-  {
     id: 'tmpl_zen_secretariat_2026',
-    title: 'ZEN.DIPLOMACY 2026 — Official Secretariat Application',
+    title: 'ZENVITRA 2026 — Official Secretariat Application',
     slug: 'zen-secretariat-2026',
     description: 'Executive Board & Organizing Committee Intake. Configurable across 10 specialized departments with dynamic simulation scenario challenges and bandwidth tier commitments.',
     category: 'EXECUTIVE_BOARD',
@@ -517,9 +501,6 @@ export function generateShareableTemplateUrl(form: ZenForm): string {
   const baseUrl = origin.includes('localhost') ? 'https://zenvitra.xyz' : origin;
   
   // If it matches an official or registered template, link directly by slug
-  if (form.slug === 'zen-diplomacy-2026' || form.id === 'zen-diplomacy-2026-registration') {
-    return `${baseUrl}/forms?template=zen-diplomacy-2026`;
-  }
   if (form.slug === 'zen-secretariat-2026' || form.id === 'zen-secretariat-2026-application') {
     return `${baseUrl}/forms?template=zen-secretariat-2026`;
   }

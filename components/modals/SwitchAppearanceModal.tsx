@@ -1,8 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Moon, Sun, Sparkles, Check, X, Palette, Monitor } from 'lucide-react';
+import { Moon, Sun, Check, X, Monitor } from 'lucide-react';
+import { useTheme, ThemePreference } from '@/context/ThemeContext';
+import { BACKDROP_VARIANTS, MODAL_PANEL_VARIANTS } from '@/lib/motion';
+import { useModalAccessibility } from '@/components/motion/MotionPrimitives';
 
 interface SwitchAppearanceModalProps {
   isOpen: boolean;
@@ -10,141 +13,160 @@ interface SwitchAppearanceModalProps {
 }
 
 export function SwitchAppearanceModal({ isOpen, onClose }: SwitchAppearanceModalProps) {
-  const [theme, setTheme] = useState<'obsidian' | 'midnight' | 'charcoal'>('obsidian');
+  const { theme, resolvedTheme, setTheme } = useTheme();
+  useModalAccessibility(isOpen, onClose);
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('zenvitra_appearance_theme') as any;
-      if (saved && ['obsidian', 'midnight', 'charcoal'].includes(saved)) {
-        setTheme(saved);
-      }
-    } catch (_) {}
-  }, []);
-
-  const handleSelectTheme = (newTheme: 'obsidian' | 'midnight' | 'charcoal') => {
-    setTheme(newTheme);
-    try {
-      localStorage.setItem('zenvitra_appearance_theme', newTheme);
-      document.documentElement.setAttribute('data-theme', newTheme);
-    } catch (_) {}
-  };
-
-  if (!isOpen) return null;
-
-  const themes = [
+  const themes: {
+    id: ThemePreference;
+    name: string;
+    desc: string;
+    swatchBg: string;
+    swatchBorder: string;
+    swatchAccent: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
     {
-      id: 'obsidian' as const,
-      name: 'Obsidian Black',
-      desc: 'Pure OLED pitch black, high-contrast neon accents (Default)',
-      color: '#000000',
-      border: '#27272a',
-      accent: '#a855f7',
+      id: 'dark',
+      name: 'Dark Mode',
+      desc: 'Midnight #080D19, brushed silver, ivory ink & cobalt accents (Primary)',
+      swatchBg: '#080D19',
+      swatchBorder: '#293447',
+      swatchAccent: '#4169E1',
+      icon: Moon,
     },
     {
-      id: 'midnight' as const,
-      name: 'Midnight Nebula',
-      desc: 'Deep cosmic indigo & cyan glow, reduced eye strain',
-      color: '#070b19',
-      border: '#1e293b',
-      accent: '#38bdf8',
+      id: 'light',
+      name: 'Light Mode',
+      desc: 'Editorial ivory #F4F2ED, crisp architectural surfaces & ink typography',
+      swatchBg: '#F4F2ED',
+      swatchBorder: '#D9DCE1',
+      swatchAccent: '#315ACB',
+      icon: Sun,
     },
     {
-      id: 'charcoal' as const,
-      name: 'Dim Charcoal',
-      desc: 'Modern matte slate with subtle warm undertones',
-      color: '#121216',
-      border: '#3f3f46',
-      accent: '#10b981',
+      id: 'system',
+      name: 'System Preference',
+      desc: 'Automatically follows your operating system light or dark setting',
+      swatchBg: 'linear-gradient(135deg, #080D19 50%, #F4F2ED 50%)',
+      swatchBorder: '#8993A1',
+      swatchAccent: '#4169E1',
+      icon: Monitor,
     },
   ];
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 overflow-y-auto flex flex-col justify-start sm:justify-center items-center p-3 sm:p-6">
-        {/* Backdrop */}
+      {isOpen && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          key="appearance-modal-backdrop"
+          variants={BACKDROP_VARIANTS}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
           onClick={onClose}
-          className="fixed inset-0 bg-black/80 backdrop-blur-md"
-        />
-
-        {/* Modal Window */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          className="w-full max-w-md bg-[#0a0a0f] border border-zinc-800 rounded-3xl p-6 shadow-[0_20px_60px_rgba(0,0,0,0.9)] relative z-10 text-white select-none font-sans my-auto max-h-[92vh] overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Switch Appearance"
+          className="fixed inset-0 z-[120] overflow-y-auto flex flex-col justify-start sm:justify-center items-center p-3 sm:p-6 bg-black/75 backdrop-blur-md"
         >
-          {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-zinc-800/80">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-purple-400">
-                <Moon className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-bold text-sm text-white">Switch Appearance</h3>
-                <p className="text-[11px] text-zinc-400">Select your preferred sovereign palette</p>
-              </div>
-            </div>
-            <button
-              onClick={onClose}
-              className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800/60 transition cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Themes List */}
-          <div className="space-y-3 py-5">
-            {themes.map((t) => {
-              const active = theme === t.id;
-              return (
-                <div
-                  key={t.id}
-                  onClick={() => handleSelectTheme(t.id)}
-                  className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-4 ${
-                    active
-                      ? 'bg-white/[0.06] border-white/30 shadow-[0_0_20px_rgba(255,255,255,0.06)]'
-                      : 'bg-white/[0.02] border-zinc-800/80 hover:border-zinc-700 hover:bg-white/[0.04]'
-                  }`}
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div
-                      className="w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 shadow-inner"
-                      style={{ backgroundColor: t.color, borderColor: t.border }}
-                    >
-                      <div className="w-3 h-3 rounded-full" style={{ backgroundColor: t.accent }} />
-                    </div>
-                    <div className="min-w-0">
-                      <h4 className="font-bold text-xs text-white">{t.name}</h4>
-                      <p className="text-[11px] text-zinc-400 truncate">{t.desc}</p>
-                    </div>
-                  </div>
-
-                  {active && (
-                    <div className="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center shrink-0 shadow">
-                      <Check className="w-3.5 h-3.5 stroke-[3]" />
-                    </div>
-                  )}
+          <motion.div
+            key="appearance-modal-panel"
+            variants={MODAL_PANEL_VARIANTS}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md bg-[var(--color-surface-elevated)] border border-[var(--color-border-strong)] p-6 shadow-[var(--shadow-elevated)] relative z-10 text-[var(--color-text-primary)] select-none ultra-ui my-auto max-h-[92vh] overflow-y-auto"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between pb-4 border-b border-[var(--color-border)]">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-[var(--color-accent-soft)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)]">
+                  {resolvedTheme === 'light' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
                 </div>
-              );
-            })}
-          </div>
+                <div>
+                  <h3 className="ultra-display font-bold text-base text-[var(--color-text-primary)]">
+                    Switch Appearance
+                  </h3>
+                  <p className="ultra-meta text-[10px] uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
+                    Active: {resolvedTheme}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close appearance modal"
+                className="p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)] transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
-          {/* Footer */}
-          <div className="pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs">
-            <span className="text-[11px] text-zinc-500 font-mono">Dark theme enabled by default</span>
-            <button
-              onClick={onClose}
-              className="px-5 py-2.5 rounded-xl bg-white text-black hover:bg-zinc-200 font-bold text-xs transition cursor-pointer shadow-sm"
-            >
-              Done
-            </button>
-          </div>
+            {/* Theme Options */}
+            <div className="space-y-2.5 py-5" role="radiogroup" aria-label="Theme mode">
+              {themes.map((t) => {
+                const active = theme === t.id;
+                const Icon = t.icon;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setTheme(t.id)}
+                    className={`w-full text-left p-4 border transition-colors cursor-pointer flex items-center justify-between gap-4 ${
+                      active
+                        ? 'bg-[var(--color-accent-soft)] border-[var(--color-accent)]'
+                        : 'bg-[var(--color-surface)] border-[var(--color-border)] hover:border-[var(--color-border-strong)]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div
+                        className="w-9 h-9 border flex items-center justify-center shrink-0"
+                        style={{ background: t.swatchBg, borderColor: t.swatchBorder }}
+                      >
+                        <div className="w-2.5 h-2.5" style={{ backgroundColor: t.swatchAccent }} />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <Icon className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                          <h4 className="font-semibold text-xs text-[var(--color-text-primary)]">
+                            {t.name}
+                          </h4>
+                        </div>
+                        <p className="text-[11px] text-[var(--color-text-secondary)] mt-0.5 leading-snug">
+                          {t.desc}
+                        </p>
+                      </div>
+                    </div>
+
+                    {active && (
+                      <div className="w-6 h-6 bg-[var(--color-accent)] text-[#F4F2ED] flex items-center justify-center shrink-0">
+                        <Check className="w-3.5 h-3.5 stroke-[2.75]" />
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Footer */}
+            <div className="pt-3 border-t border-[var(--color-border)] flex items-center justify-between">
+              <span className="ultra-meta text-[10px] uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
+                Saved across all routes
+              </span>
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-5 py-2.5 bg-[var(--color-text-primary)] text-[var(--color-bg)] hover:bg-[var(--color-accent)] hover:text-[#F4F2ED] ultra-meta text-[10px] font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer"
+              >
+                Done
+              </button>
+            </div>
+          </motion.div>
         </motion.div>
-      </div>
+      )}
     </AnimatePresence>
   );
 }

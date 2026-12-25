@@ -1,7 +1,10 @@
 'use client';
 
 import React from 'react';
+import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from '@/context/AuthContext';
+import { ThemeProvider } from '@/context/ThemeContext';
+import { MotionRouteTransition } from '@/components/motion/MotionPrimitives';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { ZenChatPlatformProvider } from '@/context/ZenChatPlatformContext';
 import { MunProvider } from '@/context/MunContext';
@@ -62,32 +65,38 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <AuthProvider>
-      <LanguageProvider>
-        <ZenChatPlatformProvider>
-          <MunProvider>
-            <ZenEventsPlatformProvider>
-              <ZenPassProvider>
-                <ZenPressPlatformProvider>
-                  <MatrixChatProvider>
-                    <ContentProtectionProvider>
-                      <GlobalAudioProvider>
-                        <MaintenanceGate>
-                          {children}
-                          <MockModeBanner />
-                          <MunInviteModal />
-                          <PWAInstallPrompt />
-                        </MaintenanceGate>
-                      </GlobalAudioProvider>
-                    </ContentProtectionProvider>
-                  </MatrixChatProvider>
-                </ZenPressPlatformProvider>
-              </ZenPassProvider>
-            </ZenEventsPlatformProvider>
-          </MunProvider>
-        </ZenChatPlatformProvider>
-      </LanguageProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <LanguageProvider>
+          <ZenChatPlatformProvider>
+            <MunProvider>
+              <ZenEventsPlatformProvider>
+                <ZenPassProvider>
+                  <ZenPressPlatformProvider>
+                    <MatrixChatProvider>
+                      <ContentProtectionProvider>
+                        <GlobalAudioProvider>
+                          <MaintenanceGate>
+                            <MotionConfig reducedMotion="user">
+                              <MotionRouteTransition>
+                                {children}
+                              </MotionRouteTransition>
+                              <MockModeBanner />
+                              <MunInviteModal />
+                              <PWAInstallPrompt />
+                            </MotionConfig>
+                          </MaintenanceGate>
+                        </GlobalAudioProvider>
+                      </ContentProtectionProvider>
+                    </MatrixChatProvider>
+                  </ZenPressPlatformProvider>
+                </ZenPassProvider>
+              </ZenEventsPlatformProvider>
+            </MunProvider>
+          </ZenChatPlatformProvider>
+        </LanguageProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

@@ -6,7 +6,6 @@ import {
   ZenFormsAccountSheetsConfig, 
   ZenFormGoogleSheetsConfig 
 } from '@/types/forms';
-import { ZEN_DIPLOMACY_2026_FORM_TEMPLATE } from '@/lib/forms/ZenDiplomacyFormTemplate';
 import { ZEN_SECRETARIAT_2026_FORM_TEMPLATE } from '@/lib/forms/ZenSecretariatFormTemplate';
 import { ZENITH_SECRETARIAT_2026_FORM_TEMPLATE } from '@/lib/forms/ZenithSecretariatFormTemplate';
 
@@ -15,7 +14,6 @@ const LS_SUBMISSIONS_KEY = 'zenvitra_form_submissions_v1';
 const LS_ZENFORMS_SHEETS_KEY = 'zenvitra_forms_sheets_config_v1';
 
 export const DEFAULT_ZEN_FORMS: ZenForm[] = [
-  ZEN_DIPLOMACY_2026_FORM_TEMPLATE,
   ZEN_SECRETARIAT_2026_FORM_TEMPLATE,
   ZENITH_SECRETARIAT_2026_FORM_TEMPLATE
 ];
@@ -32,20 +30,19 @@ export function getPublicForms(): ZenForm[] {
       } catch {}
     }
 
-    // Filter out old test forms from past sessions if any
+    // Filter out removed/old forms from past sessions if any
     const cleaned = parsed.filter(
       (f) =>
         f &&
         f.id !== 'form_jharokha_delegate_2026' &&
         f.id !== 'form_horizon_eb_2026' &&
+        f.id !== 'zen-diplomacy-2026-registration' &&
+        f.slug !== 'zen-diplomacy-2026' &&
         !f.slug?.includes('jharokha') &&
         !f.slug?.includes('horizon')
     );
 
-    // Ensure Secretariat and Diplomacy are available for editing and management
-    const hasDiplomacy = cleaned.some(
-      (f) => f.id === 'zen-diplomacy-2026-registration' || f.slug === 'zen-diplomacy-2026'
-    );
+    // Ensure Secretariat templates remain available for editing and management
     const hasSecretariat = cleaned.some(
       (f) => f.id === 'zen-secretariat-2026-application' || f.slug === 'zen-secretariat-2026' || f.id === 'secretariat'
     );
@@ -54,9 +51,6 @@ export function getPublicForms(): ZenForm[] {
     );
 
     const merged = [...cleaned];
-    if (!hasDiplomacy) {
-      merged.unshift(ZEN_DIPLOMACY_2026_FORM_TEMPLATE);
-    }
     if (!hasSecretariat) {
       merged.unshift(ZEN_SECRETARIAT_2026_FORM_TEMPLATE);
     }
@@ -102,9 +96,6 @@ export function getZenFormById(idOrSlug: string): ZenForm | null {
   }
 
   // 2. Default fallbacks if not yet initialized in storage
-  if (clean === 'zen-diplomacy-2026' || clean === 'zen-diplomacy-2026-registration') {
-    return ZEN_DIPLOMACY_2026_FORM_TEMPLATE;
-  }
   if (
     clean === 'zen-secretariat-2026' ||
     clean === 'zen-secretariat-2026-application' ||
@@ -127,9 +118,7 @@ export function getZenFormById(idOrSlug: string): ZenForm | null {
 export function resetZenFormToDefault(idOrSlug: string): ZenForm | null {
   const clean = idOrSlug.trim().toLowerCase();
   let defaultForm: ZenForm | null = null;
-  if (clean === 'zen-diplomacy-2026' || clean === 'zen-diplomacy-2026-registration') {
-    defaultForm = ZEN_DIPLOMACY_2026_FORM_TEMPLATE;
-  } else if (clean === 'zen-secretariat-2026' || clean === 'zen-secretariat-2026-application' || clean === 'secretariat') {
+  if (clean === 'zen-secretariat-2026' || clean === 'zen-secretariat-2026-application' || clean === 'secretariat') {
     defaultForm = ZEN_SECRETARIAT_2026_FORM_TEMPLATE;
   } else if (clean === 'zenith-secretariat-2026' || clean === 'zenith-mun-2026-secretariat' || clean === 'zenith-mun-2026-secretariat-application' || clean === 'zenith-secretariat') {
     defaultForm = ZENITH_SECRETARIAT_2026_FORM_TEMPLATE;

@@ -42,15 +42,9 @@ export default function DynamicEventPublicPage() {
   const [config, setConfig] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<'overview' | 'team' | 'recruit' | 'support'>('overview');
 
-  // If this is our official MUN event or Zenith MUN, route appropriately
+  // If this is Zenith MUN, route appropriately
   useEffect(() => {
     if (
-      idOrSlug === 'zen-diplomacy' ||
-      idOrSlug === 'zen-diplomacy-mun-2026' ||
-      idOrSlug.toLowerCase().includes('diplomacy')
-    ) {
-      router.replace('/zen-diplomacy');
-    } else if (
       idOrSlug === 'zenith-mun-2026' ||
       idOrSlug === 'zenith-mun' ||
       idOrSlug === 'zenith'
@@ -65,17 +59,6 @@ export default function DynamicEventPublicPage() {
 
   // Find the event by ID or slug
   const event = events.find((e) => e.id === idOrSlug || e.slug === idOrSlug) || getEventById(idOrSlug);
-
-  if (idOrSlug === 'zen-diplomacy' || idOrSlug === 'zen-diplomacy-mun-2026' || idOrSlug.toLowerCase().includes('diplomacy')) {
-    return (
-      <div className="min-h-screen bg-[#06080e] flex items-center justify-center p-4 text-white font-mono text-xs">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
-          <span>Redirecting to ZEN.DIPLOMACY Assembly Hub...</span>
-        </div>
-      </div>
-    );
-  }
 
   if (!event) {
     return (

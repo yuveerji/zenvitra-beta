@@ -1,25 +1,23 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import {
-  ArrowLeft,
-  ArrowRight,
-  Mail,
   Send,
   MessageSquare,
   Globe2,
   ShieldCheck,
   CheckCircle2,
-  Building,
-  Terminal
+  ArrowUpRight,
 } from 'lucide-react';
-import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
 import { sheetSync } from '@/lib/googleSheets';
+import { MotionDisclosureMessage } from '@/components/motion/MotionPrimitives';
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -28,36 +26,46 @@ export default function ContactPage() {
     message: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.email || !formData.message) return;
+    if (!formData.email || !formData.message || submitting) return;
 
-    // Dispatch to Google Sheets (Contact Inquiries tab)
-    sheetSync.contact({
-      fullName: formData.name || 'Anonymous Inquirer',
-      email: formData.email,
-      subject: formData.subject || formData.department,
-      queryType: formData.department,
-      message: formData.message,
-      sourceUrl: '/contact',
-      status: 'PENDING_REVIEW',
-    });
+    setSubmitting(true);
+    setErrorMsg(null);
 
-    setSubmitted(true);
+    try {
+      await sheetSync.contact({
+        fullName: formData.name || 'Anonymous Inquirer',
+        email: formData.email,
+        subject: formData.subject || formData.department,
+        queryType: formData.department,
+        message: formData.message,
+        sourceUrl: '/contact',
+        status: 'PENDING_REVIEW',
+      });
+      setSubmitted(true);
+    } catch (err: any) {
+      setErrorMsg(err?.message || 'Unable to transmit dispatch. Please try again or email directly.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const dispatchChannels = [
     {
+      index: '01',
       title: 'Secretariat & Partnerships',
       email: 'secretariat@zenvitra.xyz',
       detail: 'Model UN alliances, school partnerships & delegation logistics.',
     },
     {
+      index: '02',
       title: 'Press & Research Bureau',
       email: 'press@zenvitra.xyz',
       detail: 'Student journalistic submissions, columns & editorial inquiries.',
     },
     {
+      index: '03',
       title: 'Genesis Council Core',
       email: 'council@zenvitra.xyz',
       detail: 'Executive recruitment, architectural oversight & grant auditing.',
@@ -65,210 +73,254 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#030405] text-white selection:bg-white selection:text-black font-sans relative overflow-x-hidden flex flex-col justify-between pt-16 sm:pt-20">
+    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text-primary)] overflow-x-clip ultra-ui flex flex-col justify-between">
       <Navbar />
 
-      {/* Background Ambience */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(#ffffff07_1px,transparent_1px)] [background-size:32px_32px] opacity-40 z-0" />
-      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[900px] h-[450px] bg-gradient-to-b from-white/[0.04] to-transparent blur-[140px] pointer-events-none z-0" />
+      <main className="flex-1">
+        {/* Masthead */}
+        <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 px-6 sm:px-10 lg:px-16 border-b border-[var(--color-border)] bg-[var(--color-bg)]">
+          <div className="max-w-[1440px] mx-auto space-y-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[var(--color-border)] ultra-meta text-[10px] sm:text-[11px] uppercase tracking-[0.26em]">
+              <span className="text-[var(--color-accent)] font-semibold">Direct Sovereign Dispatch</span>
+              <span className="text-[var(--color-text-muted)]">Udaipur, Rajasthan, India</span>
+            </div>
 
-      {/* Main Content */}
-      <main className="relative z-10 max-w-5xl mx-auto px-6 sm:px-12 py-16 space-y-16 flex-1">
-        {/* Title */}
-        <div className="text-center space-y-4 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.02] font-mono text-[10px] text-neutral-300 uppercase tracking-widest">
-            <Mail className="w-3 h-3 text-amber-300" />
-            <span>DIRECT SOVEREIGN DISPATCH</span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+              <div className="lg:col-span-8">
+                <h1 className="ultra-display font-bold text-[clamp(2.8rem,7.2vw,6.2rem)] leading-[0.94] text-[var(--color-text-primary)]">
+                  Connect with the{' '}
+                  <span className="ultra-editorial italic font-normal text-[var(--color-text-secondary)]">
+                    network.
+                  </span>
+                </h1>
+              </div>
+              <p className="lg:col-span-4 text-sm sm:text-base text-[var(--color-text-secondary)] leading-relaxed">
+                Reach out to our leadership council, submit research dispatches, or initiate institutional partnerships directly.
+              </p>
+            </div>
           </div>
+        </section>
 
-          <h1 className="font-display font-medium text-4xl sm:text-6xl text-white tracking-tight leading-[1.05]">
-            Connect With the <br />
-            <span className="font-serif italic font-normal text-neutral-200">Network.</span>
-          </h1>
-
-          <p className="text-xs sm:text-sm text-neutral-400 font-light leading-relaxed">
-            Reach out to our leadership council, submit research dispatches, or initiate institutional partnerships.
-          </p>
-        </div>
-
-        {/* 2-Column Split: Info Cards & Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Direct Channels */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="p-7 rounded-[2.2rem] bg-[#07080b] border border-white/10 space-y-6">
-              <div className="space-y-1">
-                <span className="font-mono text-[10px] text-amber-300 uppercase tracking-widest block">
-                  TRANSPARENT DIRECTORY
+        {/* Directory & Form Split */}
+        <section className="px-6 sm:px-10 lg:px-16 py-16 sm:py-24 bg-[var(--color-bg-secondary)]">
+          <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Left: Official Bureaus */}
+            <div className="lg:col-span-5 space-y-8">
+              <div className="border-b border-[var(--color-border-strong)] pb-3 flex items-center justify-between">
+                <span className="ultra-meta text-[11px] uppercase tracking-[0.24em] text-[var(--color-accent)] font-semibold">
+                  Official Bureaus
                 </span>
-                <h3 className="font-display font-medium text-xl text-white">Official Bureaus</h3>
+                <span className="ultra-meta text-[10px] text-[var(--color-text-muted)]">Direct Mail</span>
               </div>
 
-              <div className="space-y-4 font-mono text-xs">
-                {dispatchChannels.map((channel, idx) => (
-                  <div key={idx} className="p-4 rounded-xl bg-black/60 border border-white/5 space-y-1">
-                    <span className="text-[10px] text-neutral-500 uppercase block">{channel.title}</span>
-                    <a href={`mailto:${channel.email}`} className="text-white hover:text-amber-300 transition font-medium block">
-                      {channel.email}
+              <div className="divide-y divide-[var(--color-border)] border-b border-[var(--color-border)]">
+                {dispatchChannels.map((channel) => (
+                  <div key={channel.index} className="py-6 space-y-1.5">
+                    <div className="flex items-center justify-between ultra-meta text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-muted)]">
+                      <span>{channel.title}</span>
+                      <span className="text-[var(--color-accent)] font-semibold">{channel.index}</span>
+                    </div>
+                    <a
+                      href={`mailto:${channel.email}`}
+                      className="ultra-editorial italic text-xl sm:text-2xl text-[var(--color-text-primary)] hover:text-[var(--color-accent)] transition-colors inline-flex items-center gap-2"
+                    >
+                      <span>{channel.email}</span>
+                      <ArrowUpRight className="w-4 h-4 shrink-0" />
                     </a>
-                    <p className="text-[11px] text-neutral-400 font-sans font-light pt-1">
+                    <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed pt-1">
                       {channel.detail}
                     </p>
                   </div>
                 ))}
               </div>
 
-              {/* Community & Real-time Wire Channels */}
-              <div className="p-4 rounded-xl bg-black/60 border border-white/5 space-y-2.5">
-                <span className="text-[10px] text-neutral-500 uppercase font-mono block">Community Channels</span>
-                <div className="flex flex-col gap-2">
+              {/* Community Links */}
+              <div className="space-y-3">
+                <span className="ultra-meta text-[10px] uppercase tracking-[0.24em] text-[var(--color-text-muted)] block">
+                  Community Channels
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <a
                     href="https://chat.whatsapp.com/Cmn9ihpEbRs7kLO1G83Fez"
                     target="_blank"
                     rel="noreferrer"
-                    className="p-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 hover:text-white transition flex items-center justify-between text-xs font-mono group"
+                    className="p-4 border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-accent)] transition-colors flex items-center justify-between ultra-meta text-xs text-[var(--color-text-primary)]"
                   >
-                    <div className="flex items-center gap-2">
-                      <MessageSquare className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />
-                      <span>WhatsApp Community</span>
-                    </div>
-                    <span className="text-[10px] text-emerald-400 font-bold uppercase">Join &rarr;</span>
+                    <span className="flex items-center gap-2">
+                      <MessageSquare className="w-4 h-4 text-[var(--color-accent)]" />
+                      <span>WhatsApp</span>
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[var(--color-text-muted)]" />
                   </a>
                   <a
                     href="https://x.com/zenvitra_"
                     target="_blank"
                     rel="noreferrer"
-                    className="p-2.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 hover:text-white transition flex items-center justify-between text-xs font-mono group"
+                    className="p-4 border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-accent)] transition-colors flex items-center justify-between ultra-meta text-xs text-[var(--color-text-primary)]"
                   >
-                    <div className="flex items-center gap-2">
-                      <Globe2 className="w-4 h-4 text-sky-400 group-hover:scale-110 transition-transform" />
-                      <span>X (Twitter) @zenvitra_</span>
-                    </div>
-                    <span className="text-[10px] text-sky-400 font-bold uppercase">Follow &rarr;</span>
+                    <span className="flex items-center gap-2">
+                      <Globe2 className="w-4 h-4 text-[var(--color-accent)]" />
+                      <span>@zenvitra_</span>
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[var(--color-text-muted)]" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-emerald-500/[0.04] border border-emerald-500/20 flex items-center gap-3">
-                <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
-                <p className="text-[11px] text-neutral-300 font-light leading-snug font-sans">
-                  All messages are routed directly to active council members with a sub-24h turnaround.
+              <div className="border-l-2 border-[var(--color-accent)] pl-4 py-1 flex items-start gap-3">
+                <ShieldCheck className="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5" />
+                <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                  All messages are routed directly to active council members without third-party ad tracking.
                 </p>
               </div>
             </div>
-          </div>
 
-          {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
-            <SpotlightCard className="p-8 sm:p-10 rounded-[2.5rem]">
+            {/* Right: Dispatch Form */}
+            <div className="lg:col-span-7 border border-[var(--color-border-strong)] bg-[var(--color-surface)] p-7 sm:p-12">
               {submitted ? (
-                <div className="text-center py-12 space-y-5">
-                  <div className="w-14 h-14 rounded-2xl bg-emerald-400/10 border border-emerald-400/30 mx-auto flex items-center justify-center text-emerald-400">
-                    <CheckCircle2 className="w-7 h-7" />
+                <div className="py-12 space-y-6 text-left">
+                  <div className="w-12 h-12 bg-[var(--color-accent-soft)] border border-[var(--color-accent)] flex items-center justify-center text-[var(--color-accent)]">
+                    <CheckCircle2 className="w-6 h-6" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="font-display font-medium text-2xl text-white">Dispatch Transmitted</h3>
-                    <p className="text-xs text-neutral-400 font-light max-w-sm mx-auto leading-relaxed">
-                      Your transmission has been ingested into our council dispatch queue. A representative will contact you at <strong className="text-white">{formData.email}</strong> shortly.
+                    <h2 className="ultra-display font-bold text-3xl text-[var(--color-text-primary)]">
+                      Dispatch Transmitted
+                    </h2>
+                    <p className="text-sm text-[var(--color-text-secondary)] max-w-md leading-relaxed">
+                      Your message has been logged to our council dispatch queue. A representative will respond to{' '}
+                      <strong className="text-[var(--color-text-primary)]">{formData.email}</strong>.
                     </p>
                   </div>
                   <button
-                    onClick={() => setSubmitted(false)}
-                    className="px-6 py-2.5 rounded-full bg-white text-black font-mono text-xs font-semibold hover:bg-neutral-200 transition"
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setFormData({
+                        name: '',
+                        email: '',
+                        department: 'General Inquiries & Partnerships',
+                        subject: '',
+                        message: '',
+                      });
+                    }}
+                    className="px-6 py-3.5 bg-[var(--color-text-primary)] text-[var(--color-bg)] hover:bg-[var(--color-accent)] hover:text-[#F4F2ED] ultra-meta text-xs font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer"
                   >
                     Send Another Dispatch
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="space-y-1">
-                    <h3 className="font-display font-medium text-2xl text-white">Transmit Dispatch</h3>
-                    <p className="text-xs text-neutral-400 font-light">Fill out the transmission fields below.</p>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="border-b border-[var(--color-border)] pb-4 space-y-1">
+                    <h2 className="ultra-display font-bold text-2xl sm:text-3xl text-[var(--color-text-primary)]">
+                      Transmit Dispatch
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[var(--color-text-secondary)]">
+                      Complete the fields below to reach the appropriate bureau.
+                    </p>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <label className="font-mono text-[11px] text-neutral-300 uppercase block">Your Name *</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div className="space-y-2">
+                      <label htmlFor="contact-name" className="ultra-meta text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-text-secondary)] block">
+                        Your Name *
+                      </label>
                       <input
+                        id="contact-name"
                         type="text"
                         required
-                        placeholder="Your Full Name"
+                        placeholder="Full Name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none focus:border-white/30"
+                        className="w-full px-4 py-3.5 bg-[var(--color-bg)] border border-[var(--color-border)] focus:border-[var(--color-accent)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] text-xs ultra-meta focus:outline-none"
                       />
                     </div>
 
-                    <div className="space-y-1.5">
-                      <label className="font-mono text-[11px] text-neutral-300 uppercase block">Email Address *</label>
+                    <div className="space-y-2">
+                      <label htmlFor="contact-email" className="ultra-meta text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-text-secondary)] block">
+                        Email Address *
+                      </label>
                       <input
+                        id="contact-email"
                         type="email"
                         required
-                        placeholder="your.email@domain.com"
+                        placeholder="you@institution.org"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none focus:border-white/30"
+                        className="w-full px-4 py-3.5 bg-[var(--color-bg)] border border-[var(--color-border)] focus:border-[var(--color-accent)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] text-xs ultra-meta focus:outline-none"
                       />
                     </div>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <label className="font-mono text-[11px] text-neutral-300 uppercase block">Target Bureau *</label>
+                  <div className="space-y-2">
+                    <label htmlFor="contact-dept" className="ultra-meta text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-text-secondary)] block">
+                      Target Bureau *
+                    </label>
                     <select
+                      id="contact-dept"
                       value={formData.department}
                       onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl bg-black border border-white/10 text-white text-xs font-mono focus:outline-none"
+                      className="w-full px-4 py-3.5 bg-[var(--color-bg)] border border-[var(--color-border)] focus:border-[var(--color-accent)] text-[var(--color-text-primary)] text-xs ultra-meta focus:outline-none"
                     >
-                      <option>General Inquiries & Partnerships</option>
-                      <option>Model UN & Summit OS Inquiries</option>
+                      <option>General Inquiries &amp; Partnerships</option>
+                      <option>Model UN &amp; Summit OS Inquiries</option>
                       <option>ZEN.PRESS Journalistic Submissions</option>
-                      <option>Government School Grants & 10% Ledger</option>
+                      <option>Government School Grants &amp; 10% Ledger</option>
                       <option>Genesis Council Executive Inquiry</option>
                     </select>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <label className="font-mono text-[11px] text-neutral-300 uppercase block">Subject *</label>
+                  <div className="space-y-2">
+                    <label htmlFor="contact-subject" className="ultra-meta text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-text-secondary)] block">
+                      Subject *
+                    </label>
                     <input
+                      id="contact-subject"
                       type="text"
                       required
                       placeholder="e.g. Collaboration on Youth Summit 2026"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none focus:border-white/30"
+                      className="w-full px-4 py-3.5 bg-[var(--color-bg)] border border-[var(--color-border)] focus:border-[var(--color-accent)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] text-xs ultra-meta focus:outline-none"
                     />
                   </div>
 
-                  <div className="space-y-1.5">
-                    <label className="font-mono text-[11px] text-neutral-300 uppercase block">Transmission Details *</label>
+                  <div className="space-y-2">
+                    <label htmlFor="contact-message" className="ultra-meta text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-text-secondary)] block">
+                      Transmission Details *
+                    </label>
                     <textarea
-                      rows={4}
+                      id="contact-message"
+                      rows={5}
                       required
                       placeholder="Outline your proposal, dispatch notes, or inquiry..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-white/10 text-white text-xs font-sans focus:outline-none focus:border-white/30 resize-none font-light"
+                      className="w-full px-4 py-3.5 bg-[var(--color-bg)] border border-[var(--color-border)] focus:border-[var(--color-accent)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] text-sm ultra-ui focus:outline-none resize-none leading-relaxed"
                     />
                   </div>
 
+                  <MotionDisclosureMessage
+                    message={errorMsg}
+                    role="alert"
+                    className="ultra-meta text-xs text-rose-500"
+                  />
+
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-full bg-white text-black font-mono text-xs font-semibold hover:bg-neutral-200 transition flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(255,255,255,0.18)]"
+                    disabled={submitting}
+                    className="w-full py-4 bg-[var(--color-text-primary)] text-[var(--color-bg)] hover:bg-[var(--color-accent)] hover:text-[#F4F2ED] disabled:opacity-50 ultra-meta text-xs font-bold uppercase tracking-[0.22em] transition-colors flex items-center justify-center gap-2.5 cursor-pointer"
                   >
-                    <span>Transmit Dispatch</span>
+                    <span>{submitting ? 'Transmitting...' : 'Transmit Dispatch'}</span>
                     <Send className="w-3.5 h-3.5" />
                   </button>
                 </form>
               )}
-            </SpotlightCard>
+            </div>
           </div>
-        </div>
+        </section>
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 max-w-6xl w-full mx-auto px-6 sm:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/[0.06] text-[11px] font-mono text-neutral-500">
-        <span>&copy; 2026 Zenvitra Foundation</span>
-        <span className="uppercase tracking-widest text-neutral-400">COMMUNICATION LAYER</span>
-      </footer>
+      <Footer />
     </div>
   );
 }

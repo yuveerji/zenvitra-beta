@@ -26,10 +26,10 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const variantStyles = {
-    primary: 'bg-white text-black hover:bg-neutral-200 shadow-md',
-    secondary: 'bg-white/[0.04] text-neutral-200 border border-white/10 hover:bg-white/10 hover:border-white/20',
-    danger: 'bg-rose-500/10 border border-rose-500/30 text-rose-300 hover:bg-rose-500/20 hover:border-rose-500/50',
-    ghost: 'bg-transparent text-neutral-400 hover:text-white hover:bg-white/[0.05]',
+    primary: 'bg-[var(--color-text-primary)] text-[var(--color-bg)] hover:bg-[var(--color-accent)] hover:text-[#F4F2ED] border border-transparent',
+    secondary: 'bg-[var(--color-surface)] text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]',
+    danger: 'bg-rose-500/10 border border-rose-500/35 text-rose-500 hover:bg-rose-500/20 hover:border-rose-500/60',
+    ghost: 'bg-transparent text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface)]',
     founder: 'bg-rose-600 text-white hover:bg-rose-500 border border-rose-400/30',
   };
 

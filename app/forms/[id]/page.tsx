@@ -1373,38 +1373,7 @@ export default function ZenFormPublicPage() {
                     </p>
                   )}
 
-                  {/* Cross-Link Ribbon between Delegate and Secretariat forms */}
-                  {form.slug === 'zen-diplomacy-2026' && (
-                    <div className="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-2xl bg-purple-500/10 border border-purple-500/25 text-xs text-purple-200">
-                      <div className="flex items-center gap-2">
-                        <Crown className="w-4 h-4 text-purple-400 shrink-0" />
-                        <span>Applying for the <strong>Secretariat or Executive Board</strong> instead?</span>
-                      </div>
-                      <Link
-                        href="/forms/zen-secretariat-2026"
-                        className="px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 font-mono text-[11px] font-bold border border-purple-500/40 transition flex items-center gap-1 cursor-pointer"
-                      >
-                        <span>Open Secretariat Form</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  )}
-
-                  {form.slug === 'zen-secretariat-2026' && (
-                    <div className="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200">
-                      <div className="flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-                        <span>Looking for <strong>Delegate Committee Registration</strong> instead?</span>
-                      </div>
-                      <Link
-                        href="/forms/zen-diplomacy-2026"
-                        className="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-mono text-[11px] font-bold border border-amber-500/40 transition flex items-center gap-1 cursor-pointer"
-                      >
-                        <span>Open Delegate Form</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  )}
+                  {/* Cross-Link Ribbon removed with ZEN.DIPLOMACY */}
 
                   {/* Top Step Headings Ribbon for Step 1 */}
                   {sections[0]?.stepHeading?.enabled && (

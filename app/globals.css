@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@700&family=Orbitron:wght@700;900&family=Permanent+Marker&family=Prata&family=Special+Elite&family=Syne:wght@700;800&display=swap');
 @import url('https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap');
+@import './light-theme.css';
 
 @tailwind base;
 @tailwind components;
@@ -11,12 +12,12 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  --background: #000000;
-  --foreground: #f4f4f5;
+  --background: #080D19;
+  --foreground: #F4F2ED;
   --aurora-1: rgba(120, 119, 198, 0.08);
   --aurora-2: rgba(16, 185, 129, 0.06);
   --aurora-3: rgba(244, 63, 94, 0.04);
-  --grain-opacity: 0.035;
+  --grain-opacity: 0.022;
 }
 
 /* ── Core Body & Typography ── */
@@ -800,4 +801,720 @@ img[src*="/assets/logo"],
 
 .dias-theme-light input::placeholder {
   color: #94a3b8 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ZENVITRA — "THE CHARTER" DESIGN SYSTEM (WORLD A / B / C)
+   Bone Paper Institution • Archival Intellect • Obsidian Chamber
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* World A — The Institution */
+  --charter-bone: #F2EFE9;
+  --charter-ink: #0B0B0A;
+  --charter-slate: #4F4C45;
+  --charter-rule: rgba(11, 11, 10, 0.16);
+  --charter-rule-strong: rgba(11, 11, 10, 0.34);
+  --charter-vermilion: #B83220;
+
+  /* World B — The Intellect */
+  --intellect-stock: #EAE5DC;
+  --intellect-ink: #111110;
+  --intellect-ash: #524E46;
+  --intellect-rule: rgba(17, 17, 16, 0.20);
+  --intellect-navy: #1B3B5A;
+
+  /* World C — The Experience */
+  --chamber-obsidian: #090908;
+  --chamber-surface: #111110;
+  --chamber-chalk: #F4F1EA;
+  --chamber-stone: #9D988E;
+  --chamber-rule: rgba(244, 241, 234, 0.14);
+  --chamber-brass: #C8A15A;
+}
+
+.charter-world-a {
+  background-color: var(--charter-bone);
+  color: var(--charter-ink);
+}
+
+.charter-world-b {
+  background-color: var(--intellect-stock);
+  color: var(--intellect-ink);
+}
+
+.charter-world-c {
+  background-color: var(--chamber-obsidian);
+  color: var(--chamber-chalk);
+}
+
+/* Architectural paper tooth — ultra subtle, zero gradient slop */
+.charter-paper-texture {
+  background-image:
+    radial-gradient(rgba(11, 11, 10, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Monumental editorial display tightening */
+.charter-display {
+  font-family: 'Clash Display', var(--font-space), var(--font-outfit), sans-serif;
+  letter-spacing: -0.04em;
+  line-height: 0.90;
+}
+
+.charter-serif {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.charter-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural underline link */
+.charter-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.2rem;
+}
+
+.charter-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform-origin: right center;
+  transform: scaleX(0.35);
+  transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.charter-link:hover::after,
+.charter-link:focus-visible::after {
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+/* Duotone archival plate filter for monochrome/bone harmony */
+.charter-plate {
+  filter: grayscale(100%) contrast(1.08) brightness(0.96);
+  transition: filter 0.6s cubic-bezier(0.19, 1, 0.22, 1), transform 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.charter-plate:hover {
+  filter: grayscale(20%) contrast(1.04) brightness(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charter-link::after,
+  .charter-plate {
+    transition: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ZENVITRA ULTRA∞ — DEFINITIVE DESIGN SYSTEM TOKENS
+   Midnight × Deep Navy × Ivory × Silver × Cool Grey × Cobalt
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --ultra-midnight: #080D19;
+  --ultra-navy: #101827;
+  --ultra-navy-elevated: #141E30;
+  --ultra-ivory: #F4F2ED;
+  --ultra-paper: #EAE6DF;
+  --ultra-silver: #BFC6D0;
+  --ultra-grey: #A4ADBA;
+  --ultra-cobalt: #4169E1;
+  --ultra-cobalt-soft: rgba(65, 105, 225, 0.14);
+  --ultra-ink: #0B101D;
+  --ultra-ink-muted: #4B5364;
+  --ultra-rule-dark: rgba(191, 198, 208, 0.16);
+  --ultra-rule-strong-dark: rgba(191, 198, 208, 0.30);
+  --ultra-rule-light: rgba(11, 16, 29, 0.15);
+  --ultra-rule-strong-light: rgba(11, 16, 29, 0.32);
+}
+
+.ultra-midnight {
+  background-color: var(--ultra-midnight);
+  color: var(--ultra-ivory);
+}
+
+.ultra-navy {
+  background-color: var(--ultra-navy);
+  color: var(--ultra-ivory);
+}
+
+.ultra-ivory {
+  background-color: var(--ultra-ivory);
+  color: var(--ultra-ink);
+}
+
+.ultra-paper {
+  background-color: var(--ultra-paper);
+  color: var(--ultra-ink);
+}
+
+/* Four Functional Typographic Roles */
+.ultra-display {
+  font-family: 'Clash Display', var(--font-space), var(--font-instrument), sans-serif;
+  letter-spacing: -0.022em;
+  word-spacing: 0.04em;
+  line-height: 0.96;
+}
+
+.ultra-editorial {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.ultra-ui {
+  font-family: var(--font-instrument), var(--font-inter), sans-serif;
+}
+
+.ultra-meta {
+  font-family: var(--font-ibm-mono), var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Controlled Metallic & Architectural Textures (No Neon Slop) */
+.ultra-blueprint-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 16, 29, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 16, 29, 0.04) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.ultra-blueprint-dark {
+  background-image:
+    linear-gradient(to right, rgba(191, 198, 208, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(191, 198, 208, 0.035) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Architectural hairline underline wipe */
+.ultra-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.25rem;
+}
+
+.ultra-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform-origin: right center;
+  transform: scaleX(0.28);
+  transition: transform 0.42s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ultra-link:hover::after,
+.ultra-link:focus-visible::after {
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+/* Cinematic photographic plate */
+.ultra-plate {
+  filter: grayscale(85%) contrast(1.08) brightness(0.92);
+  transition: filter 0.65s cubic-bezier(0.19, 1, 0.22, 1), transform 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ultra-plate:hover {
+  filter: grayscale(0%) contrast(1.04) brightness(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ultra-link::after,
+  .ultra-plate {
+    transition: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLOBAL TACTILE INTERACTION STANDARDS
+   Smooth hover, press compression, and visible keyboard focus.
+   ═══════════════════════════════════════════════════════════════ */
+
+button:not(:disabled),
+a[href] {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.988);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(65, 105, 225, 0.85);
+  outline-offset: 2px;
+}
+
+input,
+textarea,
+select {
+  transition: border-color 180ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 180ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ZENVITRA ULTRA∞ — COMPLETE SEMANTIC THEME ENGINE
+   Dark Mode (Primary Midnight) × Light Mode (Editorial Ivory)
+   ═══════════════════════════════════════════════════════════════ */
+
+:root,
+html.dark {
+  --color-bg: #080D19;
+  --color-bg-secondary: #0D1421;
+  --color-surface: #101827;
+  --color-surface-elevated: #141D2C;
+  --color-surface-deep: #0B111E;
+  --color-text-primary: #F4F2ED;
+  --color-text-secondary: #A4ADBA;
+  --color-text-muted: #788394;
+  --color-silver: #BFC6D0;
+  --color-accent: #4169E1;
+  --color-accent-hover: #587CE8;
+  --color-accent-soft: rgba(65, 105, 225, 0.16);
+  --color-border: #293447;
+  --color-border-strong: rgba(191, 198, 208, 0.30);
+  --color-nav-bg: #080D19;
+  --color-nav-border: rgba(191, 198, 208, 0.16);
+  --color-band-alt: #F4F2ED;
+  --color-band-alt-ink: #0B101D;
+  --color-band-paper: #EAE6DF;
+  --color-band-paper-ink: #0B101D;
+  --color-rule-on-light: rgba(11, 16, 29, 0.16);
+  --shadow-elevated: 0 24px 64px rgba(0, 0, 0, 0.65);
+
+  --radius-control: 2px;
+  --radius-panel: 4px;
+  --motion-fast: 160ms;
+  --motion-normal: 240ms;
+  --motion-slow: 450ms;
+
+  --background: var(--color-bg);
+  --foreground: var(--color-text-primary);
+  --grain-opacity: 0.02;
+}
+
+html.light {
+  --color-bg: #F4F2ED;
+  --color-bg-secondary: #EAE8E2;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-deep: #E5E2DA;
+  --color-text-primary: #101827;
+  --color-text-secondary: #4E5968;
+  --color-text-muted: #687382;
+  --color-silver: #8993A1;
+  --color-accent: #315ACB;
+  --color-accent-hover: #2447AB;
+  --color-accent-soft: rgba(49, 90, 203, 0.10);
+  --color-border: #D9DCE1;
+  --color-border-strong: rgba(16, 24, 39, 0.28);
+  --color-nav-bg: #F4F2ED;
+  --color-nav-border: rgba(16, 24, 39, 0.14);
+  --color-band-alt: #101827;
+  --color-band-alt-ink: #F4F2ED;
+  --color-band-paper: #EAE8E2;
+  --color-band-paper-ink: #101827;
+  --color-rule-on-light: rgba(16, 24, 39, 0.14);
+  --shadow-elevated: 0 20px 48px rgba(16, 24, 39, 0.12);
+
+  --background: var(--color-bg);
+  --foreground: var(--color-text-primary);
+  --grain-opacity: 0.014;
+}
+
+/* Smooth cross-fade ONLY while user intentionally switches theme (surface/border/text only) */
+html.theme-transitioning body,
+html.theme-transitioning header,
+html.theme-transitioning footer,
+html.theme-transitioning main,
+html.theme-transitioning section,
+html.theme-transitioning aside,
+html.theme-transitioning nav {
+  transition-property: background-color, border-color, color !important;
+  transition-duration: 200ms !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Preserve crisp official ZENVITRA metallic Z logo in BOTH themes (zero distortion) */
+html.light img[src*="logo-new"],
+html.light img[src*="logo.png"],
+html.light img[src*="logo.jpeg"],
+html.light img[src*="/assets/logo"],
+html.light .brand-logo-img,
+html.light .zen-logo {
+  mix-blend-mode: normal !important;
+  filter: drop-shadow(0 1px 2px rgba(16, 24, 39, 0.24)) !important;
+}
+
+/* Theme-adaptive ULTRA polarity bands */
+html.light .ultra-midnight {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+html.light .ultra-navy {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+html.light .ultra-ivory {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+html.light .ultra-paper {
+  background-color: var(--color-surface-deep);
+  color: var(--color-text-primary);
+}
+
+html.light .ultra-blueprint-dark {
+  background-image:
+    linear-gradient(to right, rgba(16, 24, 39, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 24, 39, 0.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+html.light .grain-overlay::before {
+  mix-blend-mode: multiply;
+}
+
+/* Scrollbar adapts cleanly to Light Mode */
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(16, 24, 39, 0.18);
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(49, 90, 203, 0.45);
+}
+
+/* Selection adapts cleanly to Light Mode */
+html.light ::selection {
+  background: rgba(49, 90, 203, 0.22) !important;
+  color: #101827 !important;
+}
+
+html.light ::-moz-selection {
+  background: rgba(49, 90, 203, 0.22) !important;
+  color: #101827 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   WEBSITE-WIDE LIGHT MODE HARMONIZATION FOR ALL 168 ROUTES
+   Ensures zero legacy route gets stuck in obsidian/unreadable dark
+   styling when Light Mode is active. Intentional dark artwork and
+   camera/media frames opt out via .force-dark or .ultra-always-dark.
+   ═══════════════════════════════════════════════════════════════ */
+
+html.light .bg-\[\#030405\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#040507\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#05070d\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#05070d\]\/98:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#06070a\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#07080d\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#08090B\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#080a10\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#080D19\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#090a0f\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#0a0a0a\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#0a0a0f\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#0a0c10\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#0b0d14\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#0d1117\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-black:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-zinc-950:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-neutral-950:not(.force-dark):not(.ultra-always-dark) {
+  background-color: var(--color-bg) !important;
+  color: var(--color-text-primary);
+}
+
+html.light .bg-\[\#080a10\]\/90:not(.force-dark),
+html.light .bg-\[\#080D19\]\/90:not(.force-dark),
+html.light .bg-\[\#080D19\]\/80:not(.force-dark),
+html.light .bg-\[\#06070a\]\/85:not(.force-dark),
+html.light .bg-\[\#06070a\]\/95:not(.force-dark),
+html.light .bg-\[\#090a0f\]\/95:not(.force-dark),
+html.light .bg-\[\#090b12\]\/95:not(.force-dark),
+html.light .bg-\[\#0a0a0f\]\/95:not(.force-dark) {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  color: var(--color-text-primary);
+}
+
+html.light .bg-\[\#0D1421\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#101827\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#111318\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#12151c\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#141D2C\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-\[\#181B21\]:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-zinc-900:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-zinc-900\/60:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-zinc-900\/80:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-neutral-900:not(.force-dark):not(.ultra-always-dark),
+html.light .bg-slate-900:not(.force-dark):not(.ultra-always-dark) {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text-primary);
+}
+
+/* Soft translucent card fills on light paper */
+html.light .bg-white\/\[0\.02\]:not(.force-dark),
+html.light .bg-white\/\[0\.03\]:not(.force-dark),
+html.light .bg-white\/\[0\.04\]:not(.force-dark),
+html.light .bg-white\/\[0\.05\]:not(.force-dark),
+html.light .bg-white\/\[0\.06\]:not(.force-dark),
+html.light .bg-white\/\[0\.08\]:not(.force-dark),
+html.light .bg-white\/5:not(.force-dark),
+html.light .bg-white\/10:not(.force-dark) {
+  background-color: rgba(16, 24, 39, 0.04) !important;
+}
+
+html.light .hover\:bg-white\/\[0\.04\]:hover:not(.force-dark),
+html.light .hover\:bg-white\/\[0\.05\]:hover:not(.force-dark),
+html.light .hover\:bg-white\/\[0\.07\]:hover:not(.force-dark),
+html.light .hover\:bg-white\/\[0\.08\]:hover:not(.force-dark),
+html.light .hover\:bg-white\/10:hover:not(.force-dark),
+html.light .hover\:bg-zinc-800\/80:hover:not(.force-dark),
+html.light .hover\:bg-zinc-800\/90:hover:not(.force-dark),
+html.light .hover\:bg-zinc-900\/60:hover:not(.force-dark) {
+  background-color: rgba(16, 24, 39, 0.07) !important;
+}
+
+html.light .bg-black\/40:not(.force-dark),
+html.light .bg-black\/50:not(.force-dark),
+html.light .bg-black\/60:not(.force-dark) {
+  background-color: rgba(234, 232, 226, 0.85) !important;
+}
+
+/* Borders harmonize to crisp #D9DCE1 architectural hairlines */
+html.light .border-white\/5:not(.force-dark),
+html.light .border-white\/\[0\.06\]:not(.force-dark),
+html.light .border-white\/10:not(.force-dark),
+html.light .border-white\/15:not(.force-dark),
+html.light .border-white\/20:not(.force-dark),
+html.light .border-white\/25:not(.force-dark),
+html.light .border-zinc-800:not(.force-dark),
+html.light .border-zinc-800\/60:not(.force-dark),
+html.light .border-zinc-800\/80:not(.force-dark),
+html.light .border-zinc-800\/90:not(.force-dark),
+html.light .border-neutral-800:not(.force-dark),
+html.light .border-\[rgba\(191\,198\,208\,0\.12\)\]:not(.force-dark),
+html.light .border-\[rgba\(191\,198\,208\,0\.14\)\]:not(.force-dark),
+html.light .border-\[rgba\(191\,198\,208\,0\.16\)\]:not(.force-dark),
+html.light .border-\[rgba\(191\,198\,208\,0\.18\)\]:not(.force-dark),
+html.light .border-\[rgba\(191\,198\,208\,0\.2\)\]:not(.force-dark),
+html.light .border-\[rgba\(191\,198\,208\,0\.22\)\]:not(.force-dark),
+html.light .border-\[rgba\(191\,198\,208\,0\.25\)\]:not(.force-dark),
+html.light .border-\[rgba\(191\,198\,208\,0\.28\)\]:not(.force-dark),
+html.light .border-\[rgba\(191\,198\,208\,0\.3\)\]:not(.force-dark),
+html.light .border-\[rgba\(191\,198\,208\,0\.38\)\]:not(.force-dark) {
+  border-color: var(--color-border) !important;
+}
+
+/* Primary/secondary typography on Light Mode surfaces (protects solid accent/dark buttons) */
+html.light .text-\[\#F4F2ED\]:not([class*="bg-[#315ACB]"]):not([class*="bg-[#4169E1]"]):not([class*="bg-[#101827]"]):not([class*="bg-rose-"]):not([class*="bg-emerald-"]):not([class*="bg-blue-"]):not([class*="bg-indigo-"]):not([class*="bg-purple-"]):not(.force-dark *),
+html.light .text-\[\#f5f1ea\]:not(.force-dark *),
+html.light .text-white:not([class*="bg-[#315ACB]"]):not([class*="bg-[#4169E1]"]):not([class*="bg-[#101827]"]):not([class*="bg-rose-"]):not([class*="bg-emerald-"]):not([class*="bg-blue-"]):not([class*="bg-indigo-"]):not([class*="bg-purple-"]):not([class*="bg-cyan-6"]):not([class*="bg-amber-6"]):not([class*="bg-black/"]):not(.force-dark):not(.force-dark *) {
+  color: var(--color-text-primary);
+}
+
+html.light .text-\[\#BFC6D0\]:not(.force-dark *),
+html.light .text-\[\#A4ADBA\]:not(.force-dark *),
+html.light .text-\[\#e2e8f0\]:not(.force-dark *),
+html.light .text-neutral-200:not(.force-dark *),
+html.light .text-neutral-300:not(.force-dark *),
+html.light .text-neutral-400:not(.force-dark *),
+html.light .text-zinc-200:not(.force-dark *),
+html.light .text-zinc-300:not(.force-dark *),
+html.light .text-zinc-400:not(.force-dark *) {
+  color: var(--color-text-secondary);
+}
+
+html.light .text-neutral-500:not(.force-dark *),
+html.light .text-zinc-500:not(.force-dark *),
+html.light .text-\[\#788394\]:not(.force-dark *) {
+  color: var(--color-text-muted);
+}
+
+/* Primary inverted solid white buttons become crisp ink-on-ivory in Light Mode */
+html.light a.bg-white.text-black,
+html.light button.bg-white.text-black,
+html.light .bg-\[\#F4F2ED\].text-\[\#080D19\] {
+  background-color: #101827 !important;
+  color: #F4F2ED !important;
+  border-color: #101827 !important;
+}
+
+html.light a.bg-white.text-black:hover,
+html.light button.bg-white.text-black:hover,
+html.light .bg-\[\#F4F2ED\].text-\[\#080D19\]:hover {
+  background-color: #315ACB !important;
+  color: #FFFFFF !important;
+  border-color: #315ACB !important;
+}
+
+html.light a.bg-white.text-black svg,
+html.light button.bg-white.text-black svg {
+  color: #F4F2ED !important;
+}
+
+/* Legacy glass/card utilities adapt gracefully to Light Mode */
+html.light .glass-panel,
+html.light .glass-panel-glow,
+html.light .glass-sidebar,
+html.light .card-luxury {
+  background: #FFFFFF !important;
+  border-color: var(--color-border) !important;
+  box-shadow: 0 10px 30px -12px rgba(16, 24, 39, 0.10) !important;
+  color: var(--color-text-primary);
+}
+
+/* Forms & inputs in Light Mode */
+html.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.light textarea,
+html.light select {
+  color: var(--color-text-primary);
+}
+
+html.light select option {
+  background-color: #FFFFFF;
+  color: #101827;
+}
+
+html.light .divide-white\/5 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-white\/10 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-white\/15 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-zinc-800 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-zinc-800\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--color-border) !important;
+}
+
+/* Soften heavy dark section/card gradients in Light Mode */
+html.light .bg-gradient-to-b.from-\[\#0c0d14\],
+html.light .bg-gradient-to-br.from-\[\#0c0d14\],
+html.light .bg-gradient-to-b.from-\[\#18132c\]\/85,
+html.light .bg-gradient-to-b.from-white\/\[0\.05\],
+html.light .bg-gradient-to-b.from-white\/\[0\.04\],
+html.light .bg-gradient-to-br.from-white\/\[0\.05\],
+html.light .bg-gradient-to-r.from-white\/\[0\.04\] {
+  background-image: none !important;
+  background-color: var(--color-surface) !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Keep cobalt accents tuned for WCAG contrast on ivory */
+html.light .text-\[\#4169E1\]:not(.force-dark *) {
+  color: #315ACB;
+}
+
+html.light .bg-\[\#4169E1\]:not(.force-dark) {
+  background-color: #315ACB;
+}
+
+/* Accent text contrast boost for badges/pills on light paper */
+html.light .text-cyan-200,
+html.light .text-cyan-300,
+html.light .text-cyan-400 {
+  color: #0e7490;
+}
+html.light .text-amber-200,
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #b45309;
+}
+html.light .text-emerald-200,
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #047857;
+}
+html.light .text-rose-200,
+html.light .text-rose-300,
+html.light .text-rose-400 {
+  color: #be123c;
+}
+html.light .text-purple-200,
+html.light .text-purple-300,
+html.light .text-purple-400 {
+  color: #6d28d9;
+}
+html.light .text-sky-200,
+html.light .text-sky-300,
+html.light .text-sky-400 {
+  color: #0369a1;
+}
+html.light .text-indigo-200,
+html.light .text-indigo-300,
+html.light .text-indigo-400 {
+  color: #3730a3;
+}
+html.light .text-amber-400\/90,
+html.light .text-amber-300\/90 {
+  color: #92400e;
+}
+html.light .text-emerald-400\/90,
+html.light .text-emerald-300\/90 {
+  color: #065f46;
+}
+html.light .text-cyan-400\/90,
+html.light .text-cyan-300\/90 {
+  color: #155e75;
+}
+html.light .text-indigo-400\/90,
+html.light .text-indigo-300\/90 {
+  color: #3730a3;
+}
+
+/* Protect intentional dark media overlays and buttons with white ink */
+html.light .force-dark,
+html.light .ultra-always-dark {
+  color: #F4F2ED !important;
+}
+html.light .force-dark .text-white,
+html.light .ultra-always-dark .text-white {
+  color: #FFFFFF !important;
+}
+html.light .force-dark .text-\[\#F4F2ED\],
+html.light .ultra-always-dark .text-\[\#F4F2ED\] {
+  color: #F4F2ED !important;
+}
+html.light .force-dark .text-\[\#BFC6D0\],
+html.light .ultra-always-dark .text-\[\#BFC6D0\] {
+  color: #BFC6D0 !important;
+}
+html.light .force-dark .text-\[\#A4ADBA\],
+html.light .ultra-always-dark .text-\[\#A4ADBA\] {
+  color: #A4ADBA !important;
 }

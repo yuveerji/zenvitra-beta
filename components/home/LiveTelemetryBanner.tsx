@@ -8,42 +8,30 @@ import { motion } from 'framer-motion';
 export default function LiveTelemetryBanner() {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full max-w-5xl mx-auto rounded-2xl glass-panel-glow p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden"
+      transition={{ duration: 0.55, delay: 0.25, ease: [0.19, 1, 0.22, 1] }}
+      className="w-full max-w-[1440px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-6"
     >
-      {/* Subtle animated gradient accent at top */}
-      <div className="absolute top-0 left-0 right-0 gradient-divider" />
-
-      <div className="space-y-1.5 text-center md:text-left">
-        <div className="flex items-center justify-center md:justify-start gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]" />
-          <span className="font-mono text-[10px] tracking-[0.25em] text-emerald-400 uppercase">
-            NETWORK STATUS: OPERATIONAL
-          </span>
-        </div>
-        <h3 className="text-xl sm:text-2xl font-light text-white tracking-tight font-display">
-          Sovereign mesh active. <span className="text-gradient-shimmer">Initializing global nodes.</span>
-        </h3>
+      <div className="flex flex-wrap items-center gap-3 sm:gap-5 ultra-meta text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[var(--color-text-secondary)]">
+        <span className="inline-flex items-center gap-2 text-[var(--color-text-primary)] font-semibold">
+          <span className="w-1.5 h-1.5 bg-[var(--color-accent)]" />
+          <span>System Operational</span>
+        </span>
+        <span className="hidden md:inline text-[var(--color-border-strong)]">/</span>
+        <span className="hidden md:inline-flex items-center gap-1.5">
+          <Activity className="w-3 h-3 text-[var(--color-accent)]" />
+          <span>Zero Trackers &bull; Chronological Feeds</span>
+        </span>
       </div>
 
-      <div className="flex items-center gap-4">
-        <div className="hidden sm:flex flex-col text-right font-mono text-[11px] text-neutral-400 gap-0.5">
-          <div className="flex items-center gap-1.5 justify-end">
-            <Activity className="w-3 h-3 text-emerald-400 animate-pulse" />
-            <span className="text-neutral-300">CONSENSUS: 100%</span>
-          </div>
-          <span>LATENCY: &lt;12ms</span>
-        </div>
-        <Link
-          href="/pulse"
-          className="group px-6 py-3 rounded-xl bg-white text-black font-mono text-xs font-semibold hover:bg-neutral-100 transition-all duration-300 flex items-center gap-2 btn-glow shadow-[0_0_30px_rgba(255,255,255,0.12)]"
-        >
-          <span>Enter Network</span>
-          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-        </Link>
-      </div>
+      <Link
+        href="/pulse"
+        className="group inline-flex items-center gap-2 ultra-meta text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-text-primary)] hover:text-[var(--color-accent)] transition-colors"
+      >
+        <span>Enter Network</span>
+        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+      </Link>
     </motion.div>
   );
 }

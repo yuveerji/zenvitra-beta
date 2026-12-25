@@ -233,7 +233,7 @@ export const STANDARD_ACTIVITY_BADGES: Omit<PassportActivityBadge, 'isUnlocked' 
     id: 'diplomat',
     name: 'DIPLOMAT',
     icon: '🏛️',
-    description: 'Participated in ZEN.DIPLOMACY conferences with verified committee clearance.'
+    description: 'Participated in ZENVITRA MUN conferences with verified committee clearance.'
   },
   {
     id: 'press',
@@ -376,7 +376,7 @@ export function createDefaultPassport(user: {
     munRecords: isTestPilot ? [
       {
         id: 'mun-test-rec-1',
-        conferenceName: 'ZEN.DIPLOMACY MUN 2026',
+        conferenceName: 'ZENVITRA MUN 2026',
         date: 'October 24 & 25, 2026',
         committee: 'UNSC',
         portfolio: 'Delegate of Germany',
@@ -458,7 +458,7 @@ export function createDefaultPassport(user: {
     wallet: isTestPilot ? [
       {
         id: 'cred-test-pass-2026',
-        title: 'ZEN.DIPLOMACY 2026 Sovereign Delegate Pass',
+        title: 'ZENVITRA Summit Delegate Pass',
         type: 'EVENT_PASS',
         issuedBy: 'ZENVITRA Secretariat',
         issuedAt: now,

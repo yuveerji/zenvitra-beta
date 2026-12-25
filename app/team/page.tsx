@@ -132,31 +132,31 @@ export default function TeamPage() {
             </p>
 
             {/* Registry Quick-Metrics Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-3xl mx-auto text-left font-mono">
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-                <div className="text-[10px] text-zinc-500 uppercase">LEADERSHIP SEATS</div>
-                <div className="text-xl sm:text-2xl font-bold text-white mt-1">{allMembers.length} Portfolios</div>
-                <div className="text-[10px] text-amber-400/90 mt-0.5">Full Ecosystem Map</div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-3xl mx-auto text-left ultra-meta">
+              <div className="p-4 border border-[var(--color-border)] bg-[var(--color-surface)]">
+                <div className="text-[10px] text-[var(--color-text-muted)] uppercase tracking-[0.14em]">Leadership Seats</div>
+                <div className="text-xl sm:text-2xl font-bold text-[var(--color-text-primary)] mt-1">{allMembers.length} Portfolios</div>
+                <div className="text-[10px] text-[var(--color-text-secondary)] mt-0.5">Full Ecosystem Map</div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-                <div className="text-[10px] text-zinc-500 uppercase">FOUNDING COUNCIL</div>
-                <div className="text-xl sm:text-2xl font-bold text-indigo-300 mt-1">3 Active Leads</div>
-                <div className="text-[10px] text-indigo-400/90 mt-0.5">Yuveer, Khushi &amp; Aarush</div>
+              <div className="p-4 border border-[var(--color-border)] bg-[var(--color-surface)]">
+                <div className="text-[10px] text-[var(--color-text-muted)] uppercase tracking-[0.14em]">Founding Council</div>
+                <div className="text-xl sm:text-2xl font-bold text-[var(--color-accent)] mt-1">3 Active Leads</div>
+                <div className="text-[10px] text-[var(--color-text-secondary)] mt-0.5">Yuveer, Khushi &amp; Aarush</div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-                <div className="text-[10px] text-zinc-500 uppercase">OPEN VACANCIES</div>
-                <div className="text-xl sm:text-2xl font-bold text-emerald-400 mt-1">
+              <div className="p-4 border border-[var(--color-border)] bg-[var(--color-surface)]">
+                <div className="text-[10px] text-[var(--color-text-muted)] uppercase tracking-[0.14em]">Open Vacancies</div>
+                <div className="text-xl sm:text-2xl font-bold text-emerald-700 dark:text-emerald-400 mt-1">
                   {allMembers.filter((m) => m.isVacancy).length} Seats Open
                 </div>
-                <div className="text-[10px] text-emerald-300/90 mt-0.5">Recruiting for 2026</div>
+                <div className="text-[10px] text-[var(--color-text-secondary)] mt-0.5">Recruiting for 2026</div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-                <div className="text-[10px] text-zinc-500 uppercase">DEPARTMENTS</div>
-                <div className="text-xl sm:text-2xl font-bold text-cyan-400 mt-1">7 Working Groups</div>
-                <div className="text-[10px] text-cyan-300/90 mt-0.5">Civic, Press, Code &amp; Sec</div>
+              <div className="p-4 border border-[var(--color-border)] bg-[var(--color-surface)]">
+                <div className="text-[10px] text-[var(--color-text-muted)] uppercase tracking-[0.14em]">Departments</div>
+                <div className="text-xl sm:text-2xl font-bold text-sky-700 dark:text-cyan-400 mt-1">7 Working Groups</div>
+                <div className="text-[10px] text-[var(--color-text-secondary)] mt-0.5">Civic, Press, Code &amp; Sec</div>
               </div>
             </div>
           </div>

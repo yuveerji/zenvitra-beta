@@ -1,8 +1,11 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { BACKDROP_VARIANTS, MODAL_PANEL_VARIANTS } from '@/lib/motion';
+import { useModalAccessibility } from '@/components/motion/MotionPrimitives';
 
 interface ModalProps {
   isOpen: boolean;
@@ -21,46 +24,55 @@ export const Modal: React.FC<ModalProps> = ({
   children,
   className,
 }) => {
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
+  useModalAccessibility(isOpen, onClose);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-xl p-3 sm:p-6 flex flex-col justify-start sm:justify-center items-center animate-in fade-in duration-200">
-      <div
-        className={cn(
-          'relative w-full max-w-lg p-6 sm:p-8 rounded-3xl border border-white/15 bg-[#06070a] shadow-2xl space-y-6 my-auto max-h-[92vh] overflow-y-auto pb-24 sm:pb-8',
-          className
-        )}
-      >
-        <button
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="ui-modal-backdrop"
+          variants={BACKDROP_VARIANTS}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
           onClick={onClose}
-          className="absolute top-6 right-6 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white transition cursor-pointer"
+          role="dialog"
+          aria-modal="true"
+          aria-label={title}
+          className="fixed inset-0 z-[120] overflow-y-auto bg-black/70 backdrop-blur-md p-3 sm:p-6 flex flex-col justify-start sm:justify-center items-center"
         >
-          <X className="w-4 h-4" />
-        </button>
+          <motion.div
+            key="ui-modal-panel"
+            variants={MODAL_PANEL_VARIANTS}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={(e) => e.stopPropagation()}
+            className={cn(
+              'relative w-full max-w-lg p-6 sm:p-8 border border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] text-[var(--color-text-primary)] shadow-[var(--shadow-elevated)] space-y-6 my-auto max-h-[92vh] overflow-y-auto pb-24 sm:pb-8',
+              className
+            )}
+          >
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close modal"
+              className="absolute top-6 right-6 p-2 border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-accent)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
 
-        {(title || subtitle) && (
-          <div className="space-y-1 pr-8">
-            {title && <h3 className="text-lg font-bold font-mono text-white uppercase">{title}</h3>}
-            {subtitle && <p className="text-xs font-mono text-neutral-400 leading-relaxed">{subtitle}</p>}
-          </div>
-        )}
+            {(title || subtitle) && (
+              <div className="space-y-1 pr-10 border-b border-[var(--color-border)] pb-4">
+                {title && <h3 className="text-lg font-bold ultra-display text-[var(--color-text-primary)]">{title}</h3>}
+                {subtitle && <p className="text-xs ultra-meta text-[var(--color-text-secondary)] leading-relaxed">{subtitle}</p>}
+              </div>
+            )}
 
-        {children}
-      </div>
-    </div>
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

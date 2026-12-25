@@ -433,11 +433,11 @@ export function PortfolioMatrixView({ onSelectPortfolio, standalone = false, ini
           )}
 
           <Link
-            href="/forms/zen-diplomacy-2026"
+            href="/events"
             className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-[#e2f952] hover:bg-[#d6f03d] text-black font-display font-black text-xs uppercase tracking-wider transition flex items-center gap-1.5 cursor-pointer shadow-md text-center"
           >
             <Sparkles className="w-3.5 h-3.5 text-black shrink-0" />
-            <span className="truncate">Register</span>
+            <span className="truncate">Browse Summits</span>
           </Link>
         </div>
       </div>

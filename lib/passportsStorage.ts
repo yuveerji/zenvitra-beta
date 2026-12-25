@@ -36,7 +36,7 @@ function getBaselinePassports(): ZenPassport[] {
       month: 'OCT',
       icon: '🏛️',
       title: 'Established ZENVITRA Sovereign Digital Network',
-      subtitle: 'Inaugurated ZEN.DIPLOMACY, ZEN.SOLUTIONS and ZEN.PASSPORT frameworks',
+      subtitle: 'Inaugurated ZEN.SOLUTIONS and ZEN.PASSPORT frameworks',
       category: 'DIPLOMACY',
       isVerified: true
     },

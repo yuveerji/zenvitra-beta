@@ -291,7 +291,6 @@ export default function RegisterPage() {
             email: email.trim().toLowerCase(),
             password: password,
             initialRole: selectedTrackObj?.title || track,
-            startingBio: typeof window !== 'undefined' ? (localStorage.getItem('zenvitra_starting_bio') || undefined) : undefined,
             age: age ? Number(age) : undefined,
             isMinor: isMinorUser,
             parentName: parentName.trim() || undefined,

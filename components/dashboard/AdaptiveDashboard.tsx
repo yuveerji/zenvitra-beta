@@ -37,6 +37,7 @@ import { subscribeToActivitySync } from '@/lib/reactiveActivityHub';
 import { DelegateDossierView } from '@/components/mun/DelegateDossierView';
 import { MedalsRoadmapModal } from '@/components/dashboard/MedalsRoadmapModal';
 import { useProtocolControls } from '@/lib/founderControl';
+import { ThemeSelector } from '@/components/theme/ThemeSelector';
 
 interface AdaptiveDashboardProps {
   initialMode?: 'user' | 'pro';
@@ -122,31 +123,34 @@ export function AdaptiveDashboard({ initialMode = 'user' }: AdaptiveDashboardPro
           </h1>
         </div>
 
-        {/* Dynamic Mode Switcher Toggle */}
-        <div className="flex items-center p-1 rounded-2xl bg-black border border-zinc-800 shadow-lg text-xs font-semibold">
-          <button
-            onClick={() => setDashboardMode('user')}
-            className={`px-4 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
-              dashboardMode === 'user'
-                ? 'bg-white text-black shadow-sm'
-                : 'text-zinc-400 hover:text-white'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5" />
-            <span>Civic Growth</span>
-          </button>
+        {/* Dynamic Mode Switcher Toggle & Theme Selector */}
+        <div className="flex items-center gap-2.5">
+          <ThemeSelector variant="compact" align="right" />
+          <div className="flex items-center p-1 border border-[var(--color-border)] bg-[var(--color-surface)] text-xs font-semibold">
+            <button
+              onClick={() => setDashboardMode('user')}
+              className={`px-4 py-2 transition cursor-pointer flex items-center gap-2 ${
+                dashboardMode === 'user'
+                  ? 'bg-[var(--color-text-primary)] text-[var(--color-bg)]'
+                  : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+              }`}
+            >
+              <Zap className="w-3.5 h-3.5" />
+              <span>Civic Growth</span>
+            </button>
 
-          <button
-            onClick={() => setDashboardMode('pro')}
-            className={`px-4 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
-              dashboardMode === 'pro'
-                ? 'bg-white text-black shadow-sm'
-                : 'text-zinc-400 hover:text-white'
-            }`}
-          >
-            <BarChart3 className="w-3.5 h-3.5" />
-            <span>Business / Pro</span>
-          </button>
+            <button
+              onClick={() => setDashboardMode('pro')}
+              className={`px-4 py-2 transition cursor-pointer flex items-center gap-2 ${
+                dashboardMode === 'pro'
+                  ? 'bg-[var(--color-text-primary)] text-[var(--color-bg)]'
+                  : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+              }`}
+            >
+              <BarChart3 className="w-3.5 h-3.5" />
+              <span>Business / Pro</span>
+            </button>
+          </div>
         </div>
       </div>
 

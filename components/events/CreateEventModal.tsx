@@ -2,6 +2,9 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
+import { BACKDROP_VARIANTS, MODAL_PANEL_VARIANTS } from '@/lib/motion';
+import { useModalAccessibility } from '@/components/motion/MotionPrimitives';
 import { 
   X, 
   Sparkles, 
@@ -680,11 +683,32 @@ export function CreateEventModal({
     }
   };
 
-  if (!isOpen) return null;
+  useModalAccessibility(Boolean(isOpen), onClose || (() => {}));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-4xl rounded-3xl bg-[#080b11] border border-cyan-500/25 shadow-2xl p-5 sm:p-7 space-y-6 my-6 max-h-[92vh] overflow-y-auto font-sans pb-24 sm:pb-8">
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="create-event-backdrop"
+          variants={BACKDROP_VARIANTS}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Event Setup Studio"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto"
+        >
+          <motion.div
+            key="create-event-panel"
+            variants={MODAL_PANEL_VARIANTS}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-4xl rounded-3xl bg-[#080b11] border border-cyan-500/25 shadow-2xl p-5 sm:p-7 space-y-6 my-6 max-h-[92vh] overflow-y-auto font-sans pb-24 sm:pb-8"
+          >
         
         {/* Toast Warning */}
         {toastMessage && (
@@ -2978,7 +3002,9 @@ Day 2:
             setIsLocationPickerOpen(false);
           }}
         />
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
